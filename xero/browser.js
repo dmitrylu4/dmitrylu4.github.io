@@ -1,5 +1,5 @@
 window.addEventListener("message", event => {
-  if (event.data?.pluginMessage && event.source !== window) event.stopImmediatePropagation();
+  if (event.data?.pluginMessage && (event.source !== window || event.origin !== location.origin)) event.stopImmediatePropagation();
 }, true);
 
 document.addEventListener("click", event => {
@@ -13,10 +13,10 @@ document.addEventListener("click", event => {
 }, true);
 
 window.addEventListener("DOMContentLoaded", () => {
-  window.postMessage({
+  window.dispatchEvent(new MessageEvent("message", { source: window, origin: location.origin, data: {
     pluginMessage: {
       type: "initial-empty",
       message: "Настройте оттиск или загрузите своё изображение."
     }
-  }, "*");
+  } }));
 });

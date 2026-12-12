@@ -31,7 +31,7 @@
     root.style.setProperty("--cursor-drift", `${drift}px`);
     root.classList.remove("CursorIdle");
     if (!root.classList.contains("CursorActive") && parent !== window) {
-      parent.postMessage({ type: "lu4-cursor-enter" }, "*");
+      parent.postMessage({ type: "lu4-cursor-enter" }, location.origin);
     }
     root.classList.add("CursorActive");
     clearTimeout(cursorIdleTimer);
@@ -48,7 +48,14 @@
   hoverPointer.addEventListener("change", hideCursorPixel);
   window.addEventListener("message", event => {
     if (event.data?.type !== "lu4-cursor-enter") return;
-    if ([...document.querySelectorAll("iframe")].some(frame => frame.contentWindow === event.source)) {
+    if ([...document.querySelectorAll("iframe")].some(frame =>
+      frame.contentWindow === event.source &&
+      (event.origin === location.origin || (
+        event.origin === "null" && frame.classList.contains("XeroPlugin") &&
+        frame.getAttribute("sandbox") === "allow-scripts allow-downloads" &&
+        frame.src === new URL("xero/index.html?v=release-2", scriptUrl).href
+      ))
+    )) {
       hideCursorPixel();
     }
   });

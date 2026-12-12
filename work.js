@@ -230,7 +230,7 @@ if (project) {
         gallery.append(image);
       } else {
         const player = document.createElement("iframe");
-        player.src = `https://player.vimeo.com/video/${item}?badge=0&autopause=0&muted=1&autoplay=1&loop=1&controls=0`;
+        player.src = `https://player.vimeo.com/video/${item}?badge=0&autopause=0&muted=1&autoplay=1&loop=1&controls=0&dnt=1`;
         player.title = english ? "Humi animation" : "Анимация Humi";
         player.loading = "lazy";
         player.allow = "autoplay; fullscreen";
@@ -338,7 +338,7 @@ function renderXeroStory(media) {
   plugin.title = translate(["Интерфейс плагина XERO", "XERO plugin interface"]);
   plugin.setAttribute("lang", "ru");
   plugin.setAttribute("sandbox", "allow-scripts allow-downloads");
-  plugin.src = "xero/index.html";
+  plugin.src = "xero/index.html?v=release-2";
   media.replaceWith(plugin);
 
   const poster = section(

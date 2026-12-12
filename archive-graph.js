@@ -2,6 +2,7 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
  const root=document.querySelector('.Graph');
  const stage=root.querySelector('.GraphStage'),plane=root.querySelector('.GraphPlane');
  const wires=plane.querySelector('svg'),info=root.querySelector('.GraphInfo');
+ root.querySelector('.GraphHint').textContent=t('Разведи пальцы или нажми +','Pinch out or tap +');
  const [minus,reset,plus]=root.querySelectorAll('button');
  minus.ariaLabel=t('Отдалить','Zoom out');
  reset.ariaLabel=t('Показать всё','Fit all');
@@ -94,6 +95,7 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
   y=clamp(y,30-s*bounds.bottom,height-30-s*bounds.top);
   plane.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
   reset.textContent=Math.round(zoom*100)+'%';
+  root.classList.toggle('GraphFit',zoom===1);
  }
  const bounds={};
  let portrait=false;

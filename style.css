@@ -406,3 +406,8 @@ h1 { font-weight: 300; text-transform: uppercase; }
 .GraphLink .GraphHub, .GraphLink .GraphPulse { fill:var(--color-accent); }
 .ArchiveEntry:is(:hover,:focus-within) .GraphLink path { stroke:var(--color-accent); }
 .ArchiveEntry:is(:hover,:focus-within) .GraphPulse { fill:var(--color-foreground); }
+
+/* Contain the archive link's decorative sweep after the graph shortcut. */
+.ArchiveEntry { container-type:inline-size; }
+.ArchiveEntry > .GraphLink { flex:0 0 48px; }
+.ArchiveEntry > .ArchiveLink { --sweep-limit:max(100%,calc(100cqi - 60px)); }
