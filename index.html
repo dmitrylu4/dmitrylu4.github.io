@@ -1,2 +1,153 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Дмитрий Луч</title><style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#121311;color:#eee;font-family:system-ui,sans-serif}main{padding:32px}h1{font-size:clamp(36px,8vw,80px);margin:0 0 16px}p{color:#b8bbb4}</style><main><h1>Дмитрий Луч</h1><p>Product designer &amp; builder</p><p>Портфолио скоро появится здесь.</p></main></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dmitry Luch designs interfaces and brands and takes products to launch.">
+  <meta name="theme-color" content="#000000">
+  <title>Dmitry Luch · Designer | Product Builder</title>
+  <link rel="icon" href="assets/Wordmark.svg">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css?v=language-hover">
+  <script type="module" src="main.js?v=graph-link"></script>
+<link rel="stylesheet" href="cursor.css">
+  <script defer src="cursor.js"></script>
+</head>
+<body>
+  <div class="Home" id="top">
+    <header class="Header">
+      <a class="Wordmark" href="#top" aria-label="LU4 — back to top">
+        <svg width="33" height="15" viewBox="0 0 33 15" fill="white" aria-hidden="true">
+          <path d="M3 15H0V0H3V15ZM9 12H6V0H9V12ZM18 12H15V0H18V12ZM15 12V15H9V12H15Z"/>
+          <path class="WordmarkFour" d="M27 15V12H21V6H24V9H27V6H24V3H27V0H30V15H27Z"/>
+        </svg>
+      </a>
+      <a class="Language TypeCaption" href="?lang=ru" aria-label="Русский">RU</a>
+      <a class="ContactLink TypeHeaderLink" href="https://t.me/DmitryLu4"><span data-ru="Связаться">Contact</span><img src="assets/MailIconMobile.svg" width="15" height="12" alt=""></a>
+    </header>
+
+    <main>
+      <section class="Introduction" aria-labelledby="author">
+        <h1 id="author" data-ru="Дмитрий Луч">Dmitry Luch</h1>
+        <p class="Role">Designer | Product Builder</p>
+        <p class="Positioning"><span data-ru="Проектирую интерфейсы, выстраиваю">I design interfaces and brands</span><br class="DesktopOnly"> <span data-ru="айдентику и довожу идеи до запуска">and take products to launch</span></p>
+        <a class="Resume TypeLink" href="resume.html"><span data-ru="Резюме">Resume</span></a>
+      </section>
+
+      <p class="ToolStack"><picture><source media="(max-width: 1099px)" srcset="assets/ToolStackIconMobile.svg"><img src="assets/ToolStackIcon.svg" alt=""></picture><span>Figma <span class="StackDivider">/</span> Codex <span class="StackDivider">/</span> Claude</span></p>
+
+      <ol class="Workflow" aria-label="From idea to launch">
+        <li><p class="StepTitle" data-ru="Идея">Idea</p><p class="StepBody" data-ru="Разобраться в задаче">Understand the brief</p></li>
+        <li><p class="StepTitle" data-ru="Дизайн">Design</p><p class="StepBody" data-ru="Собрать и проверить">Build and validate</p></li>
+        <li><p class="StepTitle" data-ru="Запуск">Launch</p><p class="StepBody" data-ru="Довести до продукта">Deliver the product</p></li>
+      </ol>
+
+      <figure class="Portrait">
+        <div class="PortraitCode" aria-hidden="true">
+          <div class="PortraitCodeTrack">
+            <div class="PortraitCodeSequence">
+              <pre class="PortraitCodeMarkup"><code>&lt;figure class="Portrait"&gt;
+  &lt;img src="assets/Portrait.png"
+      width="928" height="1304"
+      alt="Пиксельный портрет Дмитрия Луча"
+      data-alt-en="Pixel portrait of Dmitry Luch"
+      fetchpriority="high"&gt;
+  &lt;canvas aria-hidden="true" hidden&gt;&lt;/canvas&gt;
+&lt;/figure&gt;
+
+@keyframes ScaleSweep {
+  from { transform: translateX(-52px); }
+  to { transform: translateX(52px); }
+}</code></pre>
+              <pre class="PortraitCodeMotion"><code>function tick(now) {
+  frame = 0;
+  if (!draw || !visible || document.hidden || reducedMotion.matches) return;
+  const elapsed = previousFrame ? Math.min(now - previousFrame, 50) : 1000 / 60;
+  previousFrame = now;
+  if (!desktop.matches) {
+    swayTime += elapsed;
+    targetYaw = Math.sin(swayTime / 1500) * .13;
+    targetPitch = 0;
+  }
+  const ease = 1 - Math.exp(-elapsed / 155);
+  yaw += (targetYaw - yaw) * ease;
+  pitch += (targetPitch - pitch) * ease;
+  draw(yaw, pitch);
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <img src="assets/PortraitStudio.png?v=rim" width="928" height="1304" alt="Pixel portrait of Dmitry Luch" data-alt-ru="Пиксельный портрет Дмитрия Луча" fetchpriority="high">
+        <canvas aria-hidden="true" hidden></canvas>
+      </figure>
+
+      <section class="Projects" aria-labelledby="projects">
+        <h2 id="projects" class="ProjectsTitle TypeSectionTitleMobile" data-ru="Проекты">Projects</h2>
+        <ul class="ProjectList">
+          <li class="ProjectEntry">
+            <a class="ProjectLink XeroLink" href="work.html?project=xero"><span>XERO</span></a>
+            <p class="ProjectDescription"><span data-ru="Плагин для имитации печати в Figma">Print simulation plugin for Figma</span><br><span data-ru="Разработал и опубликовал в Community">Built and published in Community</span></p>
+          </li>
+          <li class="ProjectEntry">
+            <a class="ProjectLink" href="work.html?project=kopitron"><span>KOPITRON</span></a>
+            <p class="ProjectDescription"><span data-ru="Мини-приложение для инвестиций">Mini app for regular investing</span><br><span data-ru="Спроектировал и запустил в Telegram">Designed and launched in Telegram</span></p>
+          </li>
+          <li class="ProjectEntry">
+            <a class="ProjectLink" href="work.html?project=humi"><span>Humi</span></a>
+            <p class="ProjectDescription"><span data-ru="Приложение для взаимопомощи">An app for mutual aid</span><br><span data-ru="Создал айдентику и интерфейс">Created the identity and interface</span><span class="MobileOnly" data-ru=" и UI-кит">, plus a UI kit</span></p>
+          </li>
+          <li class="ProjectEntry">
+            <a class="ProjectLink" href="work.html?project=the-missions"><span>THE MISSIONS</span></a>
+            <p class="ProjectDescription"><span data-ru="Приложение для закрытого бизнес-клуба">An app for a private business club</span><br><span class="MobileOnly" data-ru="Мой ">My </span><span class="DesktopOnly" data-ru="Прототип взяли в разработку">The prototype entered development</span><span class="MobileOnly" data-ru="прототип взяли в разработку">prototype entered development</span></p>
+          </li>
+        </ul>
+      </section>
+
+      <div class="InstrumentPanel" aria-hidden="true">
+        <img class="ScaleTicks" src="assets/ScaleTicks.svg" width="320" height="11" alt="">
+        <img class="ScaleMarker" src="assets/ScaleMarker.svg" width="3" height="14" alt="">
+        <span class="Signature TypeCaption">LU4</span>
+        <div class="AnimatedIcons">
+          <span class="PanelIcon PanelGlobe"><img src="assets/GlobeIcon.svg" width="18" height="18" alt=""></span>
+          <span class="PanelIcon PanelExchange"><svg width="18" height="17" viewBox="0 0 18 17" aria-hidden="true"><path class="PanelArrow PanelArrowTop" d="M11 0H13V1H11V0ZM12 1H14V2H12V1ZM13 2H15V3H13V2ZM0 3H16V4H0V3ZM0 4H17V5H0V4ZM13 5H16V6H13V5ZM12 6H15V7H12V6ZM11 7H14V8H11V7Z"/><path class="PanelArrow PanelArrowBottom" d="M4 9H7V10H4V9ZM3 10H6V11H3V10ZM2 11H5V12H2V11ZM1 12H18V13H1V12ZM2 13H18V14H2V13ZM3 14H5V15H3V14ZM4 15H6V16H4V15ZM5 16H7V17H5V16Z"/></svg></span>
+          <span class="PanelIcon PanelProfile"><svg width="17" height="18" viewBox="0 0 17 18" aria-hidden="true"><path class="ProfileRight" d="M5 0H12V1H5V0ZM3 1H14V2H3V1ZM2 2H5V3H2V2ZM12 2H15V3H12V2ZM1 3H4V4H1V3ZM13 3H15V4H13V3ZM1 4H3V5H1V4ZM13 4H15V5H13V4ZM0 5H2V6H0V5ZM13 5H15V6H13V5ZM0 6H2V7H0V6ZM14 6H16V7H14V6ZM0 7H2V8H0V7ZM14 7H16V8H14V7ZM0 8H2V9H0V8ZM15 8H17V9H15V8ZM0 9H2V10H0V9ZM16 9H17V11H16V9ZM1 10H3V11H1V10ZM13 11H17V12H13V11ZM1 11H3V12H1V11ZM2 12H4V13H2V12ZM13 12H15V13H13V12ZM3 13H5V14H3V13ZM13 13H15V14H13V13ZM4 14H6V15H4V14ZM10 14H15V15H10V14ZM4 15H6V16H4V15ZM10 15H14V16H10V15ZM4 16H6V17H4V16ZM10 16H12V17H10V16ZM4 17H6V18H4V17ZM10 17H12V18H10V17Z"/><path class="ProfileFront" d="M5 0H12V1H5ZM3 1H5V2H3ZM12 1H14V2H12ZM2 2H4V3H2ZM13 2H15V3H13ZM1 3H3V5H1ZM14 3H16V5H14ZM0 5H2V10H0ZM15 5H17V10H15ZM1 10H3V12H1ZM14 10H16V12H14ZM2 12H4V14H2ZM13 12H15V14H13ZM4 14H6V18H4ZM11 14H13V18H11ZM4 7H6V8H4ZM11 7H13V8H11ZM8 9H9V11H8ZM6 12H11V13H6Z"/><path class="ProfileLeft" transform="translate(17 0) scale(-1 1)" d="M5 0H12V1H5V0ZM3 1H14V2H3V1ZM2 2H5V3H2V2ZM12 2H15V3H12V2ZM1 3H4V4H1V3ZM13 3H15V4H13V3ZM1 4H3V5H1V4ZM13 4H15V5H13V4ZM0 5H2V6H0V5ZM13 5H15V6H13V5ZM0 6H2V7H0V6ZM14 6H16V7H14V6ZM0 7H2V8H0V7ZM14 7H16V8H14V7ZM0 8H2V9H0V8ZM15 8H17V9H15V8ZM0 9H2V10H0V9ZM16 9H17V11H16V9ZM1 10H3V11H1V10ZM13 11H17V12H13V11ZM1 11H3V12H1V11ZM2 12H4V13H2V12ZM13 12H15V13H13V12ZM3 13H5V14H3V13ZM13 13H15V14H13V13ZM4 14H6V15H4V14ZM10 14H15V15H10V14ZM4 15H6V16H4V15ZM10 15H14V16H10V15ZM4 16H6V17H4V16ZM10 16H12V17H10V16ZM4 17H6V18H4V17ZM10 17H12V18H10V17Z"/></svg></span>
+        </div>
+        <span class="ReturnIcon"><img src="assets/ReturnIcon.svg" width="19" height="14" alt=""><svg class="ReturnPushGlyph" width="19" height="14" viewBox="0 0 19 14" aria-hidden="true"><path d="M11 2H13V3H11ZM12 3H14V4H12ZM13 4H15V5H13ZM14 5H16V6H14ZM0 6H18V8H0ZM14 8H16V9H14ZM13 9H15V10H13ZM12 10H14V11H12ZM11 11H13V12H11Z"/></svg></span>
+        <span class="Experience TypeExperience">16Y EXPERIENCE</span>
+        <span class="Audience"><span class="TypeAudience">B2B <span class="AudienceSlash">/</span> B2C</span></span>
+      </div>
+
+      <section class="Archive">
+        <div class="ArchiveEntry">
+          <a class="GraphLink" href="archive.html#graph" aria-label="Explore the archive graph">
+            <svg width="48" height="32" viewBox="0 0 48 32" aria-hidden="true">
+              <path d="M4 20L13 7 24 16 4 20 17 26 24 16 36 5 44 19 24 16 34 27 44 19"/>
+              <g fill="currentColor">
+                <rect x="2" y="18" width="4" height="4"/>
+                <rect x="11" y="5" width="4" height="4"/>
+                <rect x="15" y="24" width="4" height="4"/>
+                <rect x="34" y="3" width="4" height="4"/>
+                <rect x="42" y="17" width="4" height="4"/>
+                <rect x="32" y="25" width="4" height="4"/>
+              </g>
+              <rect class="GraphHub" x="21" y="13" width="6" height="6"/>
+              <rect class="GraphPulse" width="3" height="3" visibility="hidden"/>
+            </svg>
+          </a>
+          <a class="ProjectLink ArchiveLink" href="archive.html"><span data-ru="Архив">Archive</span></a>
+        </div>
+        <p class="ArchiveDescription" data-ru="Айдентика, графика, эксперименты...">Identity, graphics, experiments...</p>
+      </section>
+    </main>
+
+    <footer id="contacts" class="Contacts" tabindex="-1">
+      <h2 data-ru="Обсудим проект?">Discuss a project?</h2>
+      <div class="ContactLinks TypeLink">
+        <a href="https://t.me/DmitryLu4" data-ru="Телеграм">Telegram</a>
+        <a class="EmailLink" href="mailto:dizfluor@gmail.com"><span data-ru="Почта">Email</span><picture><source media="(max-width: 1099px)" srcset="assets/MailIconMobile.svg"><img src="assets/MailIcon.svg" alt=""></picture></a>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

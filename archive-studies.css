@@ -1,0 +1,56 @@
+.ViewerMedia {position:relative;width:fit-content;margin-inline:auto}
+.Study {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.Study i {position:absolute;display:block}
+.is-index .Study {display:none}
+.Study:not(.running) i,body:has(dialog[open]) .ArchiveWall .Study i {animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.Study {display:none}}
+
+.Signal i {inset:0;rotate:calc(var(--i)*90deg);background:#000;clip-path:polygon(0 0,100% 0,90% 10%,10% 10%);animation:Shutter 5s calc(var(--i)*90ms) ease-in-out infinite}
+@keyframes Shutter {0%,12%,100%{opacity:0}4%,7%{opacity:1}}
+.Sound i,.Spectrum i,.Tide i {inset:31% 0 29%;background:linear-gradient(90deg,transparent 28%,#fff9 50%,transparent 72%);mix-blend-mode:overlay;animation:ScanBand 4s ease-in-out infinite}
+@keyframes ScanBand {0%,18%{transform:translateX(-90%)}70%,100%{transform:translateX(90%)}}
+.Lamp i {inset:14% 20% 27%;background:radial-gradient(ellipse,#cfff463f,transparent 68%);animation:Light404 4s ease-in-out infinite}
+@keyframes Light404 {0%,100%,49%{opacity:0}40%,54%,68%{opacity:1}46%{opacity:.3}}
+.Face i {top:40.5%;left:33.5%;width:8%;height:6.5%;background:#659866;transform-origin:top;animation:Wink 6s ease-in-out infinite}
+.Face i+i {left:58%;animation-delay:80ms}
+@keyframes Wink {0%,27%,34%,100%{transform:scaleY(0)}30%,31%{transform:scaleY(.68)}}
+.Sun i {width:9%;aspect-ratio:1;left:46.25%;top:50%;translate:-50% -50%;border-radius:50%;background:#ff701e;box-shadow:0 0 12px #ff702aaa;animation:Solar 4s ease-in-out infinite}
+@keyframes Solar {0%,100%{scale:.5;opacity:0}52%{scale:1.55;opacity:.8}}
+.Journey i {width:3.2%;aspect-ratio:1;border-radius:50%;background:white;offset-path:polygon(16.4% 61%,28.9% 51%,43% 55%,57% 59%,79% 51%,80% 71%,60% 77%,57% 59%,43% 55%,29% 51%);animation:FollowRoute 7s linear infinite}
+.Journey i+i {animation-delay:-.14s;opacity:.45}
+@keyframes FollowRoute {to{offset-distance:100%}}
+.Tide i {inset:0;background:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 5%,#8ca5c81a 6%,transparent 8%);mask-image:linear-gradient(transparent,#000 22%,transparent 46% 54%,#000 85%,transparent);mix-blend-mode:screen;animation:TideFlow 6s ease-in-out infinite alternate}
+@keyframes TideFlow {from{scale:1}to{scale:1.45}}
+.Spectrum i {inset:0;background:linear-gradient(95deg,transparent 35%,#fff8,transparent 65%);animation-duration:5.5s}
+.Fir i {top:calc(22% + var(--i)*11%);left:25%;width:50%;height:18%;background:radial-gradient(ellipse,#a694ff80,transparent 68%);mix-blend-mode:screen;animation:PulseRow 4s calc(360ms - var(--i)*120ms) ease-in-out infinite}
+@keyframes PulseRow {0%,34%,100%{opacity:0}16%{opacity:1}}
+.Bars i {top:18%;left:calc(19% + var(--i)*13.2%);width:10%;height:34%;background:white;transform-origin:top;animation:BarStep 4.5s calc(var(--i)*110ms) ease-in-out infinite}
+@keyframes BarStep {0%,28%,100%{scale:1 0}14%{scale:1 .8}}
+.Arrow i {left:37%;top:45%;width:23%;height:12%;background:linear-gradient(90deg,transparent,#fffffff0,transparent);animation:TraceArrow 4s ease-in-out infinite;transform-origin:left}
+@keyframes TraceArrow {0%,50%,100%{scale:0 1;opacity:0}20%{opacity:1}40%{scale:1 1;opacity:.9}}
+.Orbit i {width:24%;left:38%;top:40.4%;aspect-ratio:1;animation:PetalOrbit 10s linear infinite}
+.Orbit i::before {content:"";position:absolute;left:46%;top:-4%;width:8%;aspect-ratio:1;background:white;border-radius:50%;box-shadow:0 0 8px white}
+@keyframes PetalOrbit {to{transform:rotate(360deg)}}
+
+/* Нити — центры глаз на исходнике 1680 × 945. */
+.Cat {container-type:inline-size}
+.Cat i {
+ left:calc(40.75% + var(--i) * 4.63%);top:41.46%;translate:-50% -50%;
+ width:2.1%;aspect-ratio:1;border-radius:50%;background:#262626;
+}
+.Cat i::before {
+ content:"";position:absolute;inset:33%;border-radius:50%;
+ animation:CatLight 8s ease-in-out infinite,CatBlink 8s ease-in-out infinite;
+ animation-play-state:inherit;
+}
+@keyframes CatLight {
+ 0%,38%,75%,100% {background:#fff;box-shadow:0 0 0 transparent}
+ 18%,28%,58%,64% {
+  background:#ebffcf;
+  box-shadow:0 0 .4cqw .1cqw #baff66,0 0 1.15cqw .3cqw #7ed80d99;
+ }
+}
+@keyframes CatBlink {
+ 0%,22%,27%,61%,69%,100% {transform:scale(1);opacity:1}
+ 23.5%,25%,64%,66% {transform:scale(1.12,.08);opacity:0}
+}

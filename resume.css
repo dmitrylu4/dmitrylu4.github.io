@@ -1,0 +1,94 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ResumeBody a { transition: color 210ms ease-in-out; }
+}
+@media screen and (hover: hover) {
+  .ResumeBody a:hover { color: var(--color-accent); }
+}
+@media screen {
+  .ResumeBody a:focus-visible { color: var(--color-accent); }
+}
+.CvPage .WorkHeader { margin-bottom: clamp(36px, 7vw, 82px); }
+.CvPage main { overflow-wrap: anywhere; }
+.CvHero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(68px, 13vw, 138px); align-items: center; column-gap: clamp(12px, 4vw, 42px); row-gap: 6px; }
+.CvPortrait { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 100%; height: auto; display: block; }
+.CvDownload { grid-column: 1; justify-self: start; }
+.CvHero h1 { margin: 8px 0; font: 300 clamp(32px, 6vw, 66px)/1.07 "IBM Plex Mono", monospace; }
+.CvEyebrow { color: var(--color-muted); text-transform: uppercase; }
+.CvRole { color: var(--color-accent); font-size: clamp(14px, 2.1vw, 20px); line-height: 1.4; }
+.CvDownload { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; flex: none; }
+.CvIntro { max-width: 64ch; margin-top: 24px; color: var(--color-secondary); line-height: 1.65; }
+.CvContacts { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 8px; margin-top: 20px; font-style: normal; color: var(--color-secondary); }
+.CvSection { border-top: 1px solid var(--color-divider); margin-top: 34px; padding-top: 20px; }
+.CvSection h2 { font-size: 15px; font-weight: 500; text-transform: uppercase; color: var(--color-accent); margin-bottom: 16px; }
+.CvJob { display: grid; grid-template-columns: minmax(0, 235px) minmax(0,1fr); gap: 22px; padding-block: 15px; }
+.CvJob + .CvJob { border-top: 1px solid var(--color-divider); }
+.CvJob h3 { font-size: 18px; font-weight: 500; margin: 0 0 6px; }
+.CvJobMeta p { margin: 0 0 4px; }
+.CvDate { color: var(--color-muted); }
+.CvJob ul { max-width: 62ch; list-style: square; padding-inline-start: 17px; margin: 0; }
+.CvJob li::marker { color: var(--color-muted); }
+.CvJob li + li { margin-top: 6px; }
+.CvDetails { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.CvDetails p + p { margin-top: 9px; }
+@media screen and (min-width: 651px) {
+  .CvHero h1 { margin-block: 16px 14px; }
+}
+@media (max-width: 650px) {
+  .CvPage { width: calc(100% - 40px); }
+  .CvPage .WorkHeader { margin-bottom: 32px; }
+  .CvHero { grid-template-columns: minmax(0, 1fr) clamp(60px, 20vw, 94px); column-gap: 12px; }
+  .CvHero h1 { font-size: clamp(27px, 7.5vw, 36px); }
+  .CvSection { margin-top: 24px; padding-top: 16px; }
+  .CvSection h2 { margin-bottom: 9px; }
+  .CvIntro { margin-top: 10px; }
+  .CvJob { grid-template-columns: 1fr; gap: 10px; }
+  .CvDetails { grid-template-columns: 1fr; gap: 0; }
+}
+.CvSkillsPrint { display: none; }
+.CvSkillBadges { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.CvSkillBadges li {
+  max-width: 100%;
+  border: 1px solid var(--color-divider);
+  background: #10110f;
+  padding: 3px 7px;
+  color: var(--color-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+.CvEventHeading { margin: 14px 0 6px; font-size: 13px; font-weight: 500; color: var(--color-secondary); }
+.CvEvents { list-style: square; padding-inline-start: 16px; }
+.CvEvents li + li { margin-top: 5px; }
+.CvEvents + p { margin-top: 10px; }
+.CvPortfolioPrint { display: none; }
+@page { size: A4; margin: 13mm 15mm; }
+@media print {
+  .CvPortfolioPrint { display: inline; }
+  .CvEventHeading { margin: 5pt 0 3pt; font-size: 9.5pt; color: #141414; }
+  .CvEvents li + li { margin-top: 2pt; }
+  .CvEvents + p { margin-top: 4pt; }
+  .CvSkillBadges { display: none; }
+  .CvSkillsPrint { display: block; }
+  html { background: white; color-scheme: light; }
+  .ResumeBody { color: #141414; font: 9.5pt/1.35 Arial, sans-serif; }
+  .CvPage { width: auto; margin: 0; padding: 0; }
+  .CvPage .WorkHeader, .CvDownload, .CvEyebrow { display: none; }
+  .CvHero h1 { font: 600 26pt/1.1 Arial, sans-serif; margin: 0 0 4pt; }
+  .CvRole { font-size: 12pt; font-weight: 600; color: #141414; }
+  .CvHero { grid-template-columns: minmax(0, 1fr) 47pt; gap: 8pt; }
+  .CvPortrait { grid-row: 1; }
+  .CvIntro { max-width: none; margin-top: 8pt; color: #222; line-height: inherit; }
+  .CvContacts { gap: 3pt 12pt; margin-top: 7pt; color: #333; font-size: 9pt; }
+  .CvContacts a { color: #222; }
+  .CvSection { margin-top: 12pt; padding-top: 7pt; border-color: #bbb; }
+  .CvSection h2 { color: #141414; margin-bottom: 5pt; font-size: 10pt; font-weight: 700; }
+  .CvJob { grid-template-columns: 31% minmax(0,1fr); gap: 10pt; padding-block: 5pt; break-inside: avoid; }
+  .CvJob + .CvJob { border-color: #ddd; }
+  .CvJob h3 { font-size: 10pt; font-weight: 700; margin-bottom: 3pt; }
+  .CvJobMeta p { margin-bottom: 2pt; }
+  .CvDate { color: #444; }
+  .CvJob ul { max-width: none; padding-inline-start: 11pt; }
+  .CvJob li::marker { color: #333; }
+  .CvJob li + li { margin-top: 3pt; }
+  .CvDetails { grid-template-columns: 1fr 1fr; gap: 14pt; break-inside: avoid; }
+  .CvDetails p + p { margin-top: 4pt; }
+}

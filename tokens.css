@@ -1,0 +1,238 @@
+@import "./fonts/fonts.css";
+
+:root {
+  --color-background: #000000;
+  --color-foreground: #F2F1EB;
+  --color-muted: #999B93;
+  --color-accent: #7ED80D;
+  --color-divider: #30332B;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --color-secondary: #B2B2B2;
+  --color-ivory: #FFFAEE;
+  --color-white: #FFFFFF;
+  --space-10: 10px;
+  --space-14: 14px;
+  --space-28: 28px;
+  --space-34: 34px;
+  --space-44: 44px;
+}
+
+.TypeCaption {
+  font: 400 14px/20px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeExperience {
+  font: 400 14px/100% "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: line-through;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeAudience {
+  font: 400 12px/normal "IBM Plex Mono", monospace;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeWordmark {
+  font: 400 24px/normal "Tiny5", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeProjectLabelDesktop {
+  font: 500 18px/24px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeStepTitleDesktop {
+  font: 500 18px/24px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.TypeStepBodyDesktop {
+  font: 400 16px/24px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeNameDesktop {
+  font: 300 48px/42px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeAccentDesktop {
+  font: 500 18px/24px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeIntroDesktop {
+  font: 400 18px/28px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeLink {
+  font: 400 18px/24px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: underline;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeNameMobile {
+  font: 300 36px/44px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.TypeRoleMobile {
+  font: 500 15px/22px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.TypeIntroMobile {
+  font: 400 15px/23px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeStackMobile {
+  font: 400 12px/20px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.TypeStepTitleMobile {
+  font: 500 15px/20px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.TypeStepBodyMobile {
+  font: 400 13px/18px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.TypeProjectLabelMobile {
+  font: 500 18px/24px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+
+.TypeProjectBodyMobile {
+  font: 400 14px/22px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.TypeArchiveBodyMobile {
+  font: 400 14px/20px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.TypeContactTitleMobile {
+  font: 500 18px/24px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.TypeSectionTitleMobile {
+  font: 500 24px/32px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: none;
+}
+
+.TypeHeaderLink {
+  font: 400 14px/44px "IBM Plex Mono", monospace;
+  letter-spacing: 0em;
+  text-transform: none;
+  text-decoration: underline;
+}
+
+.ProjectListDesktop, .ProjectListMobile, .ProjectEntryDesktop, .ProjectEntryMobile,
+.ArchiveEntryDesktop, .ArchiveEntryMobile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.ProjectListDesktop { gap: var(--space-28); }
+.ProjectListMobile { gap: var(--space-44); }
+.ProjectEntryDesktop, .ArchiveEntryDesktop { gap: var(--space-14); }
+.ProjectEntryMobile { gap: var(--space-12); }
+.ArchiveEntryMobile { gap: var(--space-8); }
+.ProjectLinkDesktop, .ProjectLinkMobile, .XeroLinkDesktop, .ArchiveLinkDesktop {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--space-32);
+  padding-inline: var(--space-8);
+  color: var(--color-background);
+  background: var(--color-accent);
+  white-space: nowrap;
+}
+.ProjectLinkDesktop, .ArchiveLinkDesktop { padding-bottom: 1px; }
+.XeroLinkDesktop { padding-top: 1px; }
+.ArchiveLinkDesktop { padding-inline: 9px; }
+.PortraitDesktop, .PortraitMobile { object-fit: cover; image-rendering: pixelated; }
+.PortraitDesktop { width: 322px; height: 453px; }
+.PortraitMobile { width: 142px; height: 200px; }
+.InstrumentPanelDesktop, .InstrumentPanelMobile { overflow: visible; }

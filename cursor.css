@@ -1,0 +1,39 @@
+.CursorLayer { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  html.CursorActive, html.CursorActive * { cursor: none !important; }
+  .CursorActive .CursorLayer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .CursorPosition {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(var(--cursor-x), var(--cursor-y));
+  }
+  .CursorCorner { position: absolute; top: -2px; left: -2px; }
+  .CursorPixel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background: var(--color-accent, #7ed80d);
+  }
+  .CursorIdle .CursorPixel { animation: CursorPulse 1.65s ease-in-out infinite; }
+}
+@keyframes CursorPulse {
+  0%, 100% { translate: 0 0; width: 4px; height: 4px; }
+  50% { translate: var(--cursor-drift) var(--cursor-drift); width: 6px; height: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .CursorIdle .CursorPixel { animation: none; }
+}
+@media print {
+  .CursorActive .CursorLayer { display: none; }
+}

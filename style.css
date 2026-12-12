@@ -1,0 +1,408 @@
+* { box-sizing: border-box; }
+html { color-scheme: dark; background: var(--color-background); }
+body { margin: 0; color: var(--color-foreground); font: 400 14px/20px "IBM Plex Mono", monospace; }
+h1, h2, p, figure, ul, ol { margin: 0; }
+ul, ol { list-style: none; padding: 0; }
+img, canvas { display: block; }
+a { color: inherit; text-underline-offset: .15em; }
+.Home a:not(.ProjectLink) { transition: color 210ms ease-in-out; }
+a:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.Home { position: relative; max-width: 1512px; margin-inline: auto; }
+.Header { display: flex; align-items: center; justify-content: space-between; }
+.Wordmark { display: inline-flex; }
+.Wordmark svg { overflow: visible; pointer-events: none; }
+.WordmarkFour { transition: fill 210ms ease-in-out; }
+.Wordmark:focus-visible .WordmarkFour { fill: var(--color-accent); }
+@media (hover: hover) {
+  .Wordmark:hover .WordmarkFour { fill: var(--color-accent); }
+}
+.Language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-decoration: none;
+}
+.ContactLink { display: flex; align-items: center; gap: 7px; color: var(--color-foreground); }
+.Role, .StepTitle, .Contacts h2 { color: var(--color-accent); text-transform: uppercase; }
+h1 { font-weight: 300; text-transform: uppercase; }
+.Positioning, .StepBody, .ToolStack, .ArchiveDescription { color: var(--color-secondary); }
+.Resume, .EmailLink, .ToolStack { display: flex; align-items: center; width: max-content; }
+.ToolStack { gap: 6px; white-space: nowrap; }
+.ToolStack > span { translate: 6px 0; }
+.StackDivider { color: var(--color-muted); }
+.Portrait { position: relative; isolation: isolate; }
+.Portrait img, .Portrait canvas { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.Portrait canvas { position: absolute; inset: 0; }
+.Portrait:has(canvas:not([hidden])) > img { opacity: 0; }
+.PortraitCode {
+  position: absolute;
+  inset: -42px auto auto 48%;
+  width: clamp(175px, calc(175px + (100vw - 1100px) * .17), 245px);
+  height: 282px;
+  overflow: hidden;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--color-accent) 51%, black);
+  mask-image: linear-gradient(180deg, transparent, black 12%, black 70%, transparent);
+}
+.PortraitCodeSequence {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 30px;
+}
+.PortraitCode pre {
+  margin: 0;
+  font: 400 9px/13px "IBM Plex Mono", monospace;
+  white-space: pre;
+}
+.PortraitCode code { font: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  .PortraitCodeTrack:has(.PortraitCodeSequence + .PortraitCodeSequence) {
+    animation: PortraitCodeScroll 24s linear infinite var(--portrait-code-play-state, paused);
+  }
+  .PortraitCodeVisible { --portrait-code-play-state: running; }
+}
+@keyframes PortraitCodeScroll {
+  to { transform: translateY(-50%); }
+}
+.ProjectLink {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding-inline: var(--space-8);
+  background: var(--color-accent);
+  color: var(--color-background);
+  font: 500 18px/24px "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+.ProjectLink::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: min(253px, var(--sweep-limit, 253px));
+  pointer-events: none;
+  background: linear-gradient(to right, var(--color-accent) 0 calc(100% - 26px), transparent 0 calc(100% - 22px), var(--color-accent) 0 calc(100% - 8px), transparent 0 calc(100% - 4px), var(--color-accent) 0);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 290ms cubic-bezier(.35, 0, .28, 1);
+}
+.ProjectLink:focus-visible::after { clip-path: inset(0); }
+@media (hover: hover) { .ProjectLink:hover::after { clip-path: inset(0); } }
+.ProjectDescription { margin-top: 12px; }
+.InstrumentPanel { position: relative; width: 321.55px; max-width: 100%; height: 83px; color: var(--color-ivory); }
+.ScaleTicks { position: absolute; top: 0; right: 0; width: calc(100% - 1.55px); }
+.ScaleMarker { position: absolute; top: -2px; left: calc(50% - 1.5px); transform: translateX(var(--marker-offset, 0px)); }
+.Signature { position: absolute; top: 34px; }
+.AnimatedIcons { position: absolute; top: 30px; right: 32px; display: flex; gap: 13px; align-items: center; }
+.PanelIcon { position: relative; display: block; flex: none; line-height: 0; }
+.PanelIcon > img, .PanelIcon > svg { display: block; }
+.PanelIcon > svg { overflow: visible; fill: var(--color-ivory); }
+.PanelGlobe::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--color-accent);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+.ProfileFront, .ProfileLeft { opacity: 0; }
+.ExperienceScan .PanelGlobe::after { animation: PanelEquatorSweep 330ms linear both; }
+.ExperienceScan .PanelArrowTop { animation: PanelArrowStep 370ms 155ms steps(2, end) both; --panel-kick: 2px; }
+.ExperienceScan .PanelArrowBottom { animation: PanelArrowStep 370ms 155ms steps(2, end) both; --panel-kick: -2px; }
+.ExperienceScan .ProfileRight { animation: PanelProfileRight 680ms 290ms step-end both; }
+.ExperienceScan .ProfileFront { animation: PanelProfileFront 680ms 290ms step-end both; }
+.ExperienceScan .ProfileLeft { animation: PanelProfileLeft 680ms 290ms step-end both; }
+@keyframes PanelEquatorSweep {
+  0% { clip-path: inset(0 100% 0 0); }
+  52% { clip-path: inset(0 0 0 0); }
+  66% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
+@keyframes PanelArrowStep {
+  0%, 100% { transform: translateX(0); }
+  38%, 58% { transform: translateX(var(--panel-kick)); }
+}
+@keyframes PanelProfileRight { 0%, 100% { opacity: 1; } 12%, 92% { opacity: 0; } }
+@keyframes PanelProfileFront { 0%, 28%, 100% { opacity: 0; } 12%, 87% { opacity: 1; } }
+@keyframes PanelProfileLeft { 0%, 87%, 100% { opacity: 0; } 28% { opacity: 1; } }
+.ReturnIcon { position: absolute; left: 3px; bottom: 3px; width: 19px; height: 14px; }
+.ReturnIcon > img, .ReturnPushGlyph { position: absolute; inset: 0; display: block; }
+.ReturnPushGlyph { fill: var(--color-ivory); opacity: 0; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ExperienceScan .ReturnIcon { animation: PanelArrowPush 670ms cubic-bezier(.28,.65,.3,1) both; }
+  .ExperienceScan .ReturnIcon > img { animation: PanelArrowIdle 670ms ease-in-out both; }
+  .ExperienceScan .ReturnPushGlyph { animation: PanelArrowPoint 670ms ease-in-out both; }
+  .ExperienceScan .Experience { animation: PanelTextNudge 670ms cubic-bezier(.22,.68,.3,1) both; }
+}
+@keyframes PanelArrowPush {
+  0%, 12%, 100% { transform: translateX(0); }
+  41% { transform: translateX(15px); }
+  59% { transform: translateX(5px); }
+}
+@keyframes PanelArrowIdle { 0%, 8%, 100% { opacity: 1; } 32%, 64% { opacity: 0; } }
+@keyframes PanelArrowPoint { 0%, 8%, 100% { opacity: 0; } 32%, 64% { opacity: 1; } }
+@keyframes PanelTextNudge {
+  0%, 34%, 100% { transform: translateX(0); }
+  49% { transform: translateX(4px); }
+  67% { transform: translateX(3px); }
+}
+.Experience { position: absolute; left: 39px; bottom: 5px; white-space: nowrap; }
+.Experience::before, .Experience::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--color-accent);
+}
+.Experience::before {
+  right: 0;
+  height: 1px;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.Experience::after {
+  width: 3px;
+  height: 3px;
+  margin-top: -1px;
+}
+.ExperienceScan .Experience::before { animation: StrikeTrace 780ms cubic-bezier(.35, 0, .35, 1) both; }
+.ExperienceScan .Experience::after { animation: StrikePixel 780ms cubic-bezier(.35, 0, .35, 1) both; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ExperienceScan .Experience::before, .ExperienceScan .Experience::after {
+    animation-delay: 235ms;
+    animation-duration: 650ms;
+  }
+}
+
+
+@keyframes StrikeTrace {
+  0% { opacity: 0; transform: scaleX(0); }
+  15% { opacity: .7; }
+  75% { opacity: .7; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes StrikePixel {
+  0% { opacity: 0; left: 0; }
+  12% { opacity: 1; }
+  75% { opacity: 1; left: calc(100% - 3px); }
+  100% { opacity: 0; left: calc(100% - 3px); }
+}
+.Audience { position: absolute; right: 0; bottom: 0; width: 84px; height: 20px; border: 1px solid rgba(255,250,238,.75); display: grid; place-items: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .ExperienceScan .AudienceSlash { animation: PanelAudienceSignal 330ms 600ms ease-in-out both; }
+}
+@keyframes PanelAudienceSignal {
+  0%, 100% { color: var(--color-ivory); }
+  44%, 66% { color: var(--color-accent); }
+}
+
+.Contacts h2 { font: 500 18px/24px "IBM Plex Mono", monospace; }
+.ContactLinks { display: flex; gap: 35px; align-items: center; width: max-content; }
+.EmailLink { gap: 5px; }
+
+@media (min-width: 1100px) {
+  .Home { min-height: 982px; --side: clamp(32px, 3.57vw, 54px); --right: clamp(0px, calc((100vw - 1100px) * .075), 31px); }
+  .Header { position: absolute; inset: 54px calc(var(--side) - 1px) auto calc(var(--side) + 2px); height: 15px; }
+  .ContactLink, .ProjectsTitle, .MobileOnly { display: none; }
+  .Introduction { position: absolute; left: calc(var(--side) - 1px); top: 176px; width: min(29vw, 370px); }
+  h1 { font-size: clamp(39px, 3.175vw, 48px); line-height: 42px; margin-left: 1px; white-space: nowrap; text-box: trim-both cap alphabetic; }
+  .Role { position: absolute; top: 58px; left: 3px; font-size: 18px; font-weight: 500; line-height: 24px; text-box: trim-both cap alphabetic; white-space: nowrap; }
+  .Positioning { position: absolute; top: 119px; font-size: clamp(15px, 1.35vw, 18px); line-height: 28px; text-box: trim-both cap alphabetic; }
+  .Resume { position: absolute; top: 184px; height: 24px; }
+  .ToolStack, .Projects, .Contacts { position: absolute; left: calc(100% - var(--side) - var(--right) - 312px); }
+  .ToolStack { top: 192px; height: 24px; font-size: 18px; line-height: 28px; }
+  .Workflow { position: absolute; top: 544px; left: var(--side); width: min(30vw, 369px); display: grid; gap: 44px; }
+  .Workflow li:nth-child(2) { margin-left: 21.138%; }
+  .Workflow li:nth-child(3) { margin-left: 50.407%; }
+  .StepTitle { font: 500 18px/24px "IBM Plex Mono", monospace; }
+  .StepBody { margin-top: 14px; font-size: 16px; line-height: 24px; text-box: trim-both cap alphabetic; white-space: nowrap; }
+  .Portrait { --portrait-top: 176px; position: absolute; top: var(--portrait-top); left: 50%; translate: -50% 0; width: 322px; height: 453px; }
+  .PortraitCode {
+    top: calc(-1 * var(--portrait-top));
+    height: calc(var(--portrait-top) + 240px);
+    mask-image: linear-gradient(180deg, black calc(100% - 85px), transparent);
+  }
+  .Projects { top: 391px; translate: 1px 0; }
+  .ProjectList { display: flex; flex-direction: column; gap: 28px; }
+  .ProjectDescription, .ArchiveDescription { margin-top: 14px; text-box: trim-both cap alphabetic; }
+  .ProjectDescription { color: var(--color-muted); }
+  .ProjectLink { padding-bottom: 1px; }
+  .ProjectLink > span { text-box: trim-both cap alphabetic; }
+  .XeroLink { padding-bottom: 0; padding-top: 1px; }
+  .InstrumentPanel { position: absolute; top: 696px; left: calc(50% - .225px); translate: -50% 0; }
+  .Archive { position: absolute; top: 880px; left: calc(var(--side) + 2px); }
+  .ArchiveLink { padding-inline: 9px; }
+  .Contacts { top: 881px; }
+  .Contacts h2 { text-box: trim-both cap alphabetic; }
+  .ContactLinks { margin-top: 24px; height: 24px; }
+  .EmailLink { height: 24px; }
+  [lang="en"] .Positioning { max-width: 340px; }
+}
+@media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  .StepTitle { position: relative; width: max-content; }
+  .StepTitle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 10px);
+    width: 4px;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--color-accent);
+    opacity: 0;
+    transform: translateX(-3px);
+    transition: opacity 210ms ease-out, transform 210ms ease-out;
+    pointer-events: none;
+  }
+  .Workflow li:hover .StepTitle::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1099px) {
+  .DesktopOnly { display: none; }
+  .Home { max-width: 470px; padding: 24px 24px 54px; }
+  .Header { position: relative; height: 44px; }
+  .Language { position: absolute; left: 50%; translate: -50% 0; justify-content: center; }
+  .ContactLink { display: flex; margin-left: auto; }
+  .ContactLink img { translate: 0 2px; transition: transform 160ms ease-out; }
+  .ContactLink:active img { transform: translateY(2px); }
+  .Introduction { margin-top: 20px; }
+  h1 { font-size: clamp(27px, 9.23vw, 36px); line-height: 44px; }
+  .Role { margin-top: 4px; font-size: 15px; font-weight: 500; line-height: 22px; }
+  .Positioning { margin-top: 22px; font-size: 15px; line-height: 23px; text-box: trim-both cap alphabetic; }
+  .ToolStack { position: absolute; right: 24px; top: 241px; font-size: 12px; }
+  .ToolStack > span { translate: var(--space-4) 0; }
+  .StackDivider { color: inherit; }
+  .Resume { margin-top: 29px; height: 14px; }
+  .Workflow { margin-top: 47px; display: grid; gap: 34px; width: max-content; }
+  .StepTitle { font: 500 15px/20px "IBM Plex Mono", monospace; }
+  .StepBody { margin-top: 4px; font: 400 13px/18px "IBM Plex Mono", monospace; }
+  .Portrait { position: absolute; top: 297px; right: 31px; width: 142px; height: 200px; }
+  .PortraitCode {
+    inset: var(--portrait-code-top, 6px) -10px auto 43%;
+    width: auto;
+    height: 154px;
+    color: color-mix(in srgb, var(--color-accent) 46%, black);
+    mask-image: linear-gradient(180deg, rgb(0 0 0 / 60%), black 10%, black 70%, transparent);
+  }
+  .PortraitCode pre { font-size: 7px; line-height: 10px; }
+  .PortraitCodeSequence { gap: 14px; padding-bottom: 20px; }
+  .Projects { margin-top: 55px; }
+  .ProjectsTitle { margin-bottom: 24px; }
+  .ProjectList { display: flex; flex-direction: column; gap: 44px; }
+  .ProjectDescription { color: var(--color-secondary); line-height: 22px; text-box: trim-both cap alphabetic; }
+  .InstrumentPanel { margin-top: 64px; }
+  .ScaleMarker {
+    top: -12px;
+    transform: translateX(0);
+    animation: ScaleSweep 5s -2.5s ease-in-out infinite alternate paused;
+  }
+  .PanelVisible .ScaleMarker { animation-play-state: running; }
+  .Archive { margin-top: 57px; }
+  .ArchiveDescription { margin-top: 8px; }
+  .Contacts { margin-top: 64px; text-align: right; }
+  .ContactLinks { margin-top: 16px; margin-left: auto; gap: 24px; height: 14px; }
+  .ContactLinks > a { text-box: trim-both cap alphabetic; }
+  .EmailLink { gap: 5.5px; }
+}
+@media (max-width: 365px) {
+  .Home { padding-inline: 18px; }
+  .ToolStack { right: 18px; }
+  .Portrait { right: 18px; width: 116px; height: 164px; top: 323px; }
+  .StepBody { font-size: 12px; }
+}
+@media (max-width: 325px) {
+  .ToolStack { position: static; margin-top: 12px; margin-left: auto; }
+  .Workflow { margin-top: 20px; }
+  .Portrait { top: 345px; width: 101px; height: 142px; }
+}
+@keyframes ScaleSweep {
+  from { transform: translateX(-52px); }
+  to { transform: translateX(52px); }
+}
+
+@media (prefers-reduced-motion: reduce) { .ProjectLink::after { transition: none; } }
+
+.WorkPage { width: min(100% - 48px, 960px); margin-inline: auto; padding: 32px 0 64px; }
+.WorkHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(52px, 8vw, 104px); }
+.BackLink { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+.WorkFooter { margin-top: 40px; }
+.WorkTitle { font: 300 clamp(32px, 6vw, 68px)/1.08 "IBM Plex Mono", monospace; }
+.WorkSummary { color: var(--color-secondary); margin-top: 20px; font-size: 16px; line-height: 1.55; }
+.WorkNotes { display: grid; grid-template-columns: max-content 1fr; gap: 12px 24px; max-width: 720px; margin: 28px 0; }
+.WorkNotes dt { color: var(--color-accent); }
+.WorkNotes dd { margin: 0; }
+.WorkMedia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 36px; }
+.WorkMedia img, .WorkMedia video { width: 100%; height: auto; }
+.WorkMedia figcaption { margin-top: 12px; color: var(--color-secondary); }
+.WorkConclusion { max-width: 68ch; margin-top: 36px; line-height: 1.6; }
+.KopitronMedia { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.KopitronMedia figcaption { margin: 8px 0 16px; }
+
+.ExternalProjectLink { display: inline-block; margin-top: 24px; color: var(--color-accent); }
+
+@media (hover: hover) and (pointer: fine) {
+  .Home a:not(.ProjectLink):hover { color: var(--color-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Portrait > canvas { display: none; }
+  .Portrait:has(canvas:not([hidden])) > img { opacity: 1; }
+  .ScaleMarker { animation: none; transform: none; }
+  .Home a:not(.ProjectLink), .WordmarkFour { transition: none; }
+  .StepTitle::after { display: none; }
+  .ContactLink img, .ContactLink:active img { transition: none; transform: none; }
+  .ExperienceScan .Experience::before,
+  .ExperienceScan .Experience::after,
+  .ExperienceScan .PanelGlobe::after,
+  .ExperienceScan .PanelArrow,
+  .ExperienceScan .PanelProfile path { animation: none; }
+}
+
+.XeroStory { display: grid; gap: clamp(36px, 6vw, 72px); margin-block: 48px; }
+.XeroSection { display: grid; justify-items: start; gap: 14px; }
+.XeroSection h2 { color: var(--color-accent); font: 500 18px/1.35 "IBM Plex Mono", monospace; }
+.XeroSection p { max-width: 62ch; color: var(--color-secondary); }
+.XeroSection video { width: min(100%, 380px); height: auto; }
+.XeroPlugin { display: block; width: min(100%, 920px); height: 800px; margin-top: 30px; border: 0; background: white; }
+@media (max-width: 550px) {
+  .XeroPlugin { height: 940px; }
+}
+
+.XeroTitle { display: flex; align-items: center; gap: 14px; }
+.XeroTitle img { flex: none; }
+
+.KopitronMedia iframe { display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; }
+
+.WorkPage:has(.MissionMedia) { max-width: 760px; }
+.MissionMedia { grid-template-columns: minmax(0, 1fr); gap: clamp(8px, 1vw, 14px); }
+.MissionMedia > * { display: block; }
+.MissionMedia video { aspect-ratio: 4 / 5; }
+@media (max-width: 600px) {
+  .MissionMedia { margin-inline: -24px; }
+  .WorkPage:has(.MissionMedia) .WorkNotes { grid-template-columns: 1fr; gap: 5px; }
+  .WorkPage:has(.MissionMedia) .WorkNotes dd + dt { margin-top: 12px; }
+}
+
+.ArchiveEntry { display:flex; align-items:center; gap:12px; height:32px; }
+.GraphLink { display:grid; place-items:center; height:44px; color:var(--color-foreground); }
+.GraphLink path { fill:none; stroke:var(--color-muted); stroke-width:1; transition:stroke 240ms; }
+.GraphLink rect { shape-rendering:crispEdges; }
+.GraphLink .GraphHub, .GraphLink .GraphPulse { fill:var(--color-accent); }
+.ArchiveEntry:is(:hover,:focus-within) .GraphLink path { stroke:var(--color-accent); }
+.ArchiveEntry:is(:hover,:focus-within) .GraphPulse { fill:var(--color-foreground); }

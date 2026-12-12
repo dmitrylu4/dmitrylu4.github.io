@@ -1,0 +1,245 @@
+*{box-sizing:border-box}
+html{background:var(--color-background);color:var(--color-foreground);scrollbar-gutter:stable}
+body{margin:0;font:400 14px/1.5 "IBM Plex Mono",monospace}
+a,button{color:inherit}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--color-accent);outline-offset:5px}
+.ArchiveShell{width:min(100%,1600px);margin:auto;padding:21px clamp(18px,4vw,60px) 32px}
+.ArchiveHeader{width:100%;display:grid;grid-template-columns:1fr auto 1fr;position:sticky;top:0;z-index:5;background:var(--color-background)}
+.ArchiveTop{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.ArchiveTile{min-width:0}
+
+.TileHit{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:zoom-in}
+
+.TileImage{display:block;position:relative}
+
+.TileIndex{color:var(--color-accent)}
+
+.ArchiveEnd{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--color-muted);border-top:1px solid var(--color-divider);margin-top:42px;padding-top:9px;font-size:12px}
+.ArchiveTop:hover,.BackLink:hover{color:var(--color-accent)}
+.ArchiveViewer{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;color:inherit;width:fit-content;max-width:94vw;max-height:96dvh}
+
+.ArchiveViewer::backdrop{background:#000f;cursor:zoom-out}
+
+.ViewerHeader{display:flex;align-items:center;justify-content:space-between;min-width:96px}
+
+.ViewerHeader h2{color:var(--color-accent);font-size:12px;font-weight:400}
+
+.ArchiveClose{background:none;border:0;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;padding:0}
+
+.ArchiveClose:hover{color:var(--color-accent)}
+
+.ViewerHeader h2:focus{outline:none}
+.ArchiveClose:focus-visible{outline:1px solid var(--color-accent);outline-offset:-6px}
+
+.ViewerMedia :is(img,video){display:block;width:auto;height:auto;max-width:94vw;max-height:calc(94dvh - 48px);margin:auto}
+
+body:has(.ArchiveViewer[open]){overflow:hidden}
+
+.ArchiveWall[hidden],.ArchiveEnd[hidden]{display:none}
+
+.ArchiveShell:has(.ArchiveWall[hidden]){width:min(100% - 48px,960px);padding:32px 0 64px}
+
+.ArchiveShell h1{font:300 clamp(32px,6vw,68px)/1.08 "IBM Plex Mono",monospace;letter-spacing:normal}
+
+
+html:has(.ArchiveShell) {scroll-padding-top:64px}
+
+.ArchiveShell {width:min(100%,1360px)}
+
+.ArchiveHeader {margin-bottom:clamp(44px,6vw,80px)}
+
+.ArchiveHeader .BackLink {justify-self:start;white-space:nowrap}
+.ArchiveHeader > img {justify-self:end}
+.ArchiveShell h1 {margin:0 0 clamp(56px,8vw,104px)}
+
+.ArchiveWall {display:block}
+
+.ArchiveCluster {position:relative;display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(72px,9vw,136px)}
+
+
+
+.ArchiveRow {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;gap:clamp(12px,2vw,30px)}
+
+.ArchiveTile {position:relative;width:min(100%,var(--native),calc(60svh * var(--aspect)))}
+
+.ArchiveRow .TileImage {background:none}
+
+.ArchiveRow .TileImage img {aspect-ratio:var(--aspect);width:100%;height:auto;object-fit:contain}
+
+.TileImage video {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+
+.TileImage video.playing {opacity:1}
+
+.TileIndex {display:block;padding-top:9px;font-size:11px;line-height:1.3;font-variant-numeric:tabular-nums}
+
+.ArchiveViewer:focus {outline:none}
+
+.ArchiveRow.n1 > article {grid-column:2/9}
+
+.ArchiveRow.n1:nth-child(even) > article {grid-column:5/12;justify-self:end}
+
+.ArchiveRow.strip > article {grid-column:3/12}
+
+.n2 > :first-child {grid-column:1/6}
+
+.n2 > :nth-child(2) {grid-column:8/12;margin-top:clamp(64px,9vw,140px)}
+
+.offset > :first-child {grid-column:2/5;margin-top:clamp(48px,7vw,110px)}
+
+.offset > :nth-child(2) {grid-column:7/13;margin-top:0}
+
+.shift > :first-child {grid-column:1/5}
+
+.shift > :nth-child(2) {grid-column:6/11;margin-top:clamp(80px,12vw,180px)}
+
+.center > :first-child {grid-column:3/8;margin-top:8vw}
+
+.center > :nth-child(2) {grid-column:10/13;margin-top:0}
+
+.duet > :first-child {grid-column:2/6}
+
+.duet > :nth-child(2) {grid-column:8/13}
+
+.n3 > :first-child {grid-column:1/4}
+
+.n3 > :nth-child(2) {grid-column:5/9;margin-top:clamp(64px,10vw,150px)}
+
+.n3 > :nth-child(3) {grid-column:10/13;margin-top:28px}
+
+@media(min-width:900px){
+ .signal {row-gap:54px}
+
+ .signal > :first-child {grid-column:1/5;grid-row:1;margin-top:32px}
+
+ .signal > :nth-child(2) {grid-column:5/9;grid-row:1;justify-self:center;width:min(100%,var(--native),calc(60svh * var(--aspect)),24vw,300px);margin:0}
+
+ .signal > :nth-child(3) {grid-column:10/12;grid-row:1;align-self:center;margin:0;max-width:120px}
+
+}
+
+@media(max-width:899px){
+ .ArchiveShell {padding-top:16px}
+
+ .ArchiveHeader .BackLink {font-size:12px}
+
+ .ArchiveRow {row-gap:40px}
+
+ .ArchiveRow.n1 > article,.ArchiveRow.n1:nth-child(even) > article {grid-column:1/12}
+
+ .ArchiveRow.n1:nth-child(even) > article {grid-column:3/13}
+
+ .n2 > :first-child,.n3 > :first-child {grid-column:1/7}
+
+ .n2 > :nth-child(2),.n3 > :nth-child(2) {grid-column:8/13;margin-top:52px}
+
+ .offset > :first-child,.center > :first-child {grid-column:1/6;margin-top:58px}
+
+ .offset > :nth-child(2),.center > :nth-child(2) {grid-column:7/13;margin:0}
+
+ .n3 > :nth-child(3) {grid-column:4/11;margin:0}
+
+ .signal > :first-child {grid-column:1/12}
+
+ .signal > :nth-child(2) {grid-column:1/8;margin:0}
+
+ .signal > :nth-child(3) {grid-column:9/13;margin-top:46px;max-width:116px}
+
+}
+
+.ArchiveModes {display:flex;align-items:center;color:var(--color-divider);font-size:12px}
+.ArchiveModes button {padding:0 10px;min-height:44px;background:none;border:0;text-transform:uppercase;cursor:pointer;color:var(--color-muted)}
+.ArchiveModes button[aria-pressed=true] {color:var(--color-foreground)}
+.ArchiveModes button:hover {color:var(--color-accent)}
+.TileIndex {color:var(--color-muted);transition:color .18s}
+.TileIndex::after {content:"";display:inline-block;width:5px;height:5px;border-top:2px solid;border-right:2px solid;margin-left:8px;opacity:0;transition:opacity .18s}
+.TileHit:is(:hover,:focus-visible) .TileIndex {color:var(--color-accent)}
+.TileHit:is(:hover,:focus-visible) .TileIndex::after {opacity:1}
+.ArchiveScale {
+ appearance:none;writing-mode:vertical-lr;direction:ltr;position:fixed;right:4px;top:30dvh;
+ height:40dvh;width:32px;margin:0;cursor:ns-resize;z-index:4;
+ background:repeating-linear-gradient(to bottom,var(--color-muted) 0 1px,transparent 1px 40px) right 6px top/13px 100% no-repeat,
+ repeating-linear-gradient(to bottom,var(--color-divider) 0 1px,transparent 1px 8px) right 6px top/6px 100% no-repeat;
+}
+.ArchiveScale::-webkit-slider-thumb {appearance:none;width:20px;height:3px;background:var(--color-accent)}
+.ArchiveScale::-moz-range-thumb {width:20px;height:3px;background:var(--color-accent);border:0;border-radius:0}
+.ArchiveWall.is-index {display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:22px 14px}
+.is-index .ArchiveCluster,.is-index .ArchiveRow {display:contents}
+.ArchiveWall.is-index .ArchiveRow > article.ArchiveTile {grid-area:auto;margin:0;width:100%;max-width:none;justify-self:stretch}
+.is-index .TileHit {cursor:pointer}
+.is-index .TileImage {aspect-ratio:1}
+.is-index .TileImage img {height:100%;max-width:var(--native);margin-inline:auto;object-fit:contain}
+.is-index .TileIndex {font-size:10px;padding-top:5px}
+@media(max-width:899px){
+ .ArchiveScale {display:none}
+ .ArchiveWall.is-index {grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:16px 10px}
+ .ArchiveModes button {padding-inline:6px;font-size:11px}
+}
+
+/* Interludes sit inside the existing gap between collections. */
+.ArchiveCluster + .ArchiveCluster {--break-space:clamp(96px,12vw,176px);margin-top:var(--break-space)}
+.ArchiveInterlude {
+ position:absolute;top:calc(var(--break-space) / -2);transform:translate(-50%,-50%);
+ height:clamp(58px,7vw,110px);width:auto;max-width:48%;object-fit:contain;
+ image-rendering:pixelated;pointer-events:none;
+}
+.is-index .ArchiveInterlude {display:none}
+
+.GraphOpen {overflow:hidden}
+.GraphOpen .ArchiveShell {padding-block:0}
+.GraphOpen .ArchiveHeader {margin-bottom:0}
+.GraphOpen :is(.ArchiveWall,.ArchiveEnd,.ArchiveScale,h1) {display:none}
+.Graph {height:calc(100dvh - 44px);display:flex;flex-direction:column}
+.GraphStage {position:relative;overflow:clip;flex:1;touch-action:none;user-select:none;cursor:grab}
+.GraphStage:active {cursor:grabbing}
+.GraphPlane {position:absolute;top:0;left:0;transform-origin:0 0}
+.GraphPlane svg {position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.GraphPlane line {stroke:#777a71;stroke-width:1;vector-effect:non-scaling-stroke}
+.GraphPlane line.cross {stroke:#82857a;stroke-dasharray:3 5}
+.GraphNode {position:absolute;padding:0;margin:-16px;border:0;width:32px;height:32px;background:none;cursor:zoom-in;transition:opacity 150ms}
+.GraphNode :is(img,.EyeStudy) {width:100%;height:100%;object-fit:contain;pointer-events:none}
+.inspecting .GraphNode:not(.lit) {opacity:.23}
+.inspecting line:not(.lit) {opacity:.22}
+.GraphPlane line.lit {stroke:var(--color-accent);stroke-width:1.5}
+.GraphNode.lit :is(img,.EyeStudy) {outline:1.5px solid var(--color-accent);outline-offset:2px}
+.GraphNode.current {z-index:2}
+.GraphNode.current :is(img,.EyeStudy) {transform:scale(1.7);background:black}
+.GraphFooter {display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 auto 10px;font-size:12px;color:var(--color-muted)}
+.GraphControls {display:flex;align-items:center}
+.GraphControls button {background:none;border:0;min-width:44px;height:44px;padding:0;font-size:20px;cursor:pointer;color:var(--color-foreground)}
+.GraphControls button:nth-child(2){font-size:12px;color:var(--color-accent)}
+.GraphControls button:hover {color:var(--color-accent)}
+@media(max-width:540px){
+ .GraphFooter {font-size:10px}
+ .ArchiveModes button {padding:0 5px}
+ .ArchiveHeader .BackLink {font-size:11px;gap:3px}
+ .GraphOpen .ArchiveShell {padding-inline:10px}
+}
+@media(max-width:370px){.ArchiveHeader .BackLink span{display:none}.ArchiveHeader .BackLink{width:33px}}
+.IconStudy {display:grid;place-items:center;background:var(--color-background);overflow:hidden}
+.TileImage .IconStudy {position:absolute;inset:0}
+.is-index .IconStudy {display:none}
+.ViewerMedia .IconStudy {width:min(376px,94vw,calc((94dvh - 48px) * 1.46875));aspect-ratio:376/256}
+.IconStudy .AnimatedIcons {position:static;flex-direction:row-reverse;transform:scale(var(--icon-scale,1))}
+.IconStudy .PanelProfile svg {fill:var(--color-accent)}
+.IconStudy .PanelIcon {width:18px;height:18px;display:grid;place-items:center}
+.IconStudy .PanelGlobe {transform:scale(1.16)}
+.IconStudy .PanelExchange svg {height:18px}
+.IconStudy.ExperienceScan .PanelProfile path {animation-duration:1.55s}
+.EyeStudy {display:block;color:var(--color-ivory);background:#000}
+.TileImage .EyeStudy {width:100%;aspect-ratio:1}
+:is(.is-index,.GraphNode) .EyeStudy * {animation:none}
+.ViewerMedia .EyeStudy {width:min(1080px,94vw,calc(94dvh - 48px));aspect-ratio:1}
+.EyePupil {transform-origin:56px 29px}
+@media (prefers-reduced-motion:no-preference) {
+ .EyeLid {animation:EyeBlink 8s ease-in-out infinite}
+ .EyePupil {animation:EyeCover 8s ease-in-out infinite}
+}
+@keyframes EyeBlink {
+ 0%,16%,20%,66%,70%,100% {d:path("M2 27 Q56 -25 110 27 Q112 29 110 31 Q56 83 2 31 Q0 29 2 27Z")}
+ 17.4%,18%,67.4%,68% {d:path("M2 27 Q56 33 110 27 Q112 29 110 31 Q56 39 2 31 Q0 29 2 27Z")}
+}
+@keyframes EyeCover {
+ 0%,16%,20%,66%,70%,100% {transform:translateY(0) scaleY(1)}
+ 17.4%,18%,67.4%,68% {transform:translateY(4px) scaleY(0)}
+}
