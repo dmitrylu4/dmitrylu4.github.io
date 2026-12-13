@@ -121,8 +121,6 @@ html:has(.ArchiveShell) {scroll-padding-top:64px}
 @media(max-width:899px){
  .ArchiveShell {padding-top:16px}
 
- .ArchiveHeader .BackLink {font-size:12px}
-
  .ArchiveRow {row-gap:40px}
 
  .ArchiveRow.n1 > article,.ArchiveRow.n1:nth-child(even) > article {grid-column:1/12}
@@ -146,6 +144,8 @@ html:has(.ArchiveShell) {scroll-padding-top:64px}
  .signal > :nth-child(3) {grid-column:9/13;margin-top:46px;max-width:116px}
 
 }
+
+@media(min-width:651px) and (max-width:899px){.ArchiveHeader .BackLink {font-size:12px}}
 
 .ArchiveModes {display:flex;align-items:center;color:var(--color-divider);font-size:12px}
 .ArchiveModes button {padding:0 10px;min-height:44px;background:none;border:0;text-transform:uppercase;cursor:pointer;color:var(--color-muted)}
@@ -211,14 +211,13 @@ html:has(.ArchiveShell) {scroll-padding-top:64px}
 .GraphControls button:hover {color:var(--color-accent)}
 @media(max-width:540px){
  .GraphFooter {font-size:10px}
+ .ArchiveModes button {padding:0 5px}
  .GraphOpen .ArchiveShell {padding-inline:10px}
 }
 @media(max-width:650px){
  .ArchiveHeader {grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:8px}
- .ArchiveHeader .BackLink,.ArchiveModes,.ArchiveModes button {font-size:14px;line-height:20px}
- .ArchiveHeader .BackLink,.ArchiveModes button {min-width:44px;min-height:44px}
+ .ArchiveHeader .BackLink {min-width:44px}
  .ArchiveModes {justify-self:center}
- .ArchiveModes button {padding-inline:4px}
 }
 @media(max-width:382px){
  html:has(.ArchiveShell) {scroll-padding-top:104px}
