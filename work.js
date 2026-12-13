@@ -387,7 +387,7 @@ function renderXeroStory(media) {
   plugin.title = translate(["Интерфейс плагина XERO", "XERO plugin interface"]);
   plugin.setAttribute("lang", "ru");
   plugin.setAttribute("sandbox", "allow-scripts allow-downloads");
-  const pluginUrl = new URL("xero/index.html?v=out-7&mode=case-flow", location.href);
+  const pluginUrl = new URL("xero/index.html?v=touch-8&mode=case-flow", location.href);
   const mobileFlow = matchMedia("(max-width:528px)");
   function resizeXero(event) {
     // The sandboxed iframe has an opaque origin. Trust only this frame and a bounded height.

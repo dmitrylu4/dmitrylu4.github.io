@@ -23,6 +23,65 @@
     field.before(slot);
     return { field, slot };
   });
+  // Keep the native input for taps and keyboard. Track touch drags explicitly
+  // so an embedded browser cannot reduce the control to tap-to-seek.
+  let drag = null;
+  const touchById = (list, id) => Array.from(list).find(touch => touch.identifier === id);
+  function setRangeFromTouch(state, x) {
+    const { range, rail } = state;
+    if (range.disabled || !range.isConnected || rail.width <= 0) return;
+    const inset = Math.min(7, rail.width / 8);
+    const fraction = Math.max(0, Math.min(1, (x - rail.left - inset) / (rail.width - inset * 2)));
+    const min = Number(range.min), max = Number(range.max);
+    const value = min + fraction * (max - min);
+    const before = range.value;
+    range.valueAsNumber = value;
+    if (range.value !== before) range.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  function finishRangeDrag(event) {
+    if (!drag) return;
+    const touch = event && touchById(event.changedTouches, drag.id);
+    if (event && !touch) return;
+    const state = drag;
+    drag = null;
+    if (state.axis !== "horizontal" || !state.range.isConnected) return;
+    if (event?.type === "touchend") {
+      if (event.cancelable) event.preventDefault();
+      setRangeFromTouch(state, touch.clientX);
+    }
+    state.range.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  root.addEventListener("touchstart", event => {
+    if (!compact.matches || event.touches.length !== 1) {
+      finishRangeDrag();
+      return;
+    }
+    const range = event.target.closest?.("fig-slider input[type=range]");
+    if (!range || range.disabled) return;
+    const t = event.changedTouches[0];
+    drag = { id: t.identifier, x: t.clientX, y: t.clientY,
+      range, rail: range.getBoundingClientRect(), axis: null };
+  }, {capture: true, passive: true});
+  root.addEventListener("touchmove", event => {
+    if (!drag) return;
+    if (!compact.matches || event.touches.length !== 1) {
+      finishRangeDrag();
+      return;
+    }
+    const t = touchById(event.changedTouches, drag.id);
+    if (!t) return;
+    if (!drag.axis) {
+      const dx = Math.abs(t.clientX - drag.x), dy = Math.abs(t.clientY - drag.y);
+      if (Math.max(dx, dy) < 6) return;
+      drag.axis = dx > dy ? "horizontal" : "vertical";
+    }
+    if (drag.axis !== "horizontal") return;
+    if (event.cancelable) event.preventDefault();
+    setRangeFromTouch(drag, t.clientX);
+  }, {capture: true, passive: false});
+  root.addEventListener("touchend", finishRangeDrag, {capture: true, passive: false});
+  root.addEventListener("touchcancel", finishRangeDrag, {capture: true, passive: true});
+
   let heightSent;
   function notifyHeight() {
     if (!caseFlow || !compact.matches) return;
