@@ -92,3 +92,6 @@
   .CvDetails { grid-template-columns: 1fr 1fr; gap: 14pt; break-inside: avoid; }
   .CvDetails p + p { margin-top: 4pt; }
 }
+
+.CvEarlier { margin-top: 6px; color: var(--color-secondary); }
+@media print { .CvEarlier { margin-top: 4pt; color: #333; } }
