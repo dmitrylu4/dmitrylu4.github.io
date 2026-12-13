@@ -91,7 +91,7 @@ const projects = {
     result: ["Создал фирменный стиль, интерфейс и UI-кит", "Created the visual identity, interface and UI kit"]
   },
   "the-missions": {
-    title: "THE MISSIONS",
+    title: "THE MISSION",
     summary: ["Приложение для закрытого сообщества предпринимателей", "An app for a private community of entrepreneurs"],
     role: ["Айдентика, продуктовый дизайн и прототипирование", "Visual identity, product design and prototyping"],
     result: ["Прототип взяли в разработку", "The prototype went into development"],
