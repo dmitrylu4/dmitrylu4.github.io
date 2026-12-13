@@ -78,7 +78,17 @@ wordmark.addEventListener("focus", () => {
 });
 
 const portrait = document.querySelector(".Portrait");
-const ideaTitle = document.querySelector(".Workflow .StepTitle");
+const workflow = document.querySelector(".Workflow");
+const ideaTitle = workflow.querySelector(".StepTitle");
+const mobileWorkflow = matchMedia("(max-width: 1099px)");
+if (mobileWorkflow.matches && !params.has("still") && !reducedMotion.matches) {
+  const cueObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < .55 || reducedMotion.matches || !mobileWorkflow.matches) return;
+    workflow.classList.add("WorkflowCue");
+    cueObserver.disconnect();
+  }, { threshold: .55 });
+  cueObserver.observe(workflow);
+}
 const portraitAlignment = new ResizeObserver(() => {
   const offset = ideaTitle.getBoundingClientRect().top - portrait.getBoundingClientRect().top;
   portrait.style.setProperty("--portrait-code-top", `${offset}px`);
