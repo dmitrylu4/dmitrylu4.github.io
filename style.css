@@ -435,3 +435,10 @@ h1 { font-weight: 300; text-transform: uppercase; }
 @media (max-width:600px) {
   .MissionMedia .CaseMotionToggle { margin-right: 20px; }
 }
+
+
+.XeroFullScreen {display:none}
+@media (max-width:550px) {
+  .XeroFullScreen {display:inline-flex;align-items:center;margin-top:18px;min-height:44px;color:var(--color-accent);font-size:12px;}
+  .XeroFullScreen + .XeroPlugin {margin-top:0;}
+}
