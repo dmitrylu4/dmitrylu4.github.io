@@ -211,11 +211,22 @@ html:has(.ArchiveShell) {scroll-padding-top:64px}
 .GraphControls button:hover {color:var(--color-accent)}
 @media(max-width:540px){
  .GraphFooter {font-size:10px}
- .ArchiveModes button {padding:0 5px}
- .ArchiveHeader .BackLink {font-size:11px;gap:3px}
  .GraphOpen .ArchiveShell {padding-inline:10px}
 }
-@media(max-width:370px){.ArchiveHeader .BackLink span{display:none}.ArchiveHeader .BackLink{width:33px}}
+@media(max-width:650px){
+ .ArchiveHeader {grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:8px}
+ .ArchiveHeader .BackLink,.ArchiveModes,.ArchiveModes button {font-size:14px;line-height:20px}
+ .ArchiveHeader .BackLink,.ArchiveModes button {min-width:44px;min-height:44px}
+ .ArchiveModes {justify-self:center}
+ .ArchiveModes button {padding-inline:4px}
+}
+@media(max-width:382px){
+ html:has(.ArchiveShell) {scroll-padding-top:104px}
+ .ArchiveHeader {grid-template-columns:1fr auto}
+ .ArchiveHeader > img {grid-column:2;grid-row:1}
+ .ArchiveModes {grid-column:1/-1;grid-row:2;justify-self:start}
+ .Graph {height:calc(100dvh - 88px)}
+}
 .IconStudy {display:grid;place-items:center;background:var(--color-background);overflow:hidden}
 .TileImage .IconStudy {position:absolute;inset:0}
 .is-index .IconStudy {display:none}
