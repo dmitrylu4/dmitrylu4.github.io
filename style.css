@@ -278,17 +278,17 @@ h1 { font-weight: 300; text-transform: uppercase; }
 }
 
 @media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
-  .Workflow.WorkflowCue li:nth-child(1) { --cue-delay: 120ms; }
-  .Workflow.WorkflowCue li:nth-child(2) { --cue-delay: 395ms; }
-  .Workflow.WorkflowCue li:nth-child(3) { --cue-delay: 670ms; }
+  .Workflow.WorkflowCue li:nth-child(1) { --cue-delay: 300ms; }
+  .Workflow.WorkflowCue li:nth-child(2) { --cue-delay: 1450ms; }
+  .Workflow.WorkflowCue li:nth-child(3) { --cue-delay: 2600ms; }
   .Workflow.WorkflowCue .StepTitle::after {
-    animation: WorkflowPixelCue 520ms ease-in-out var(--cue-delay) both;
+    animation: WorkflowPixelCue 8s ease-in-out var(--cue-delay) infinite both;
   }
 }
 @keyframes WorkflowPixelCue {
   0% { opacity: 0; transform: translateX(-3px); }
-  32%, 62% { opacity: 1; transform: translateX(0); }
-  100% { opacity: 0; transform: translateX(0); }
+  4%, 20% { opacity: 1; transform: translateX(0); }
+  25%, 100% { opacity: 0; transform: translateX(0); }
 }
 
 @media (max-width: 1099px) {

@@ -81,12 +81,11 @@ const portrait = document.querySelector(".Portrait");
 const workflow = document.querySelector(".Workflow");
 const ideaTitle = workflow.querySelector(".StepTitle");
 const mobileWorkflow = matchMedia("(max-width: 1099px)");
-if (mobileWorkflow.matches && !params.has("still") && !reducedMotion.matches) {
+if (mobileWorkflow.matches && !params.has("still")) {
   const cueObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || entry.intersectionRatio < .55 || reducedMotion.matches || !mobileWorkflow.matches) return;
-    workflow.classList.add("WorkflowCue");
-    cueObserver.disconnect();
-  }, { threshold: .55 });
+    if (!entry.isIntersecting || !mobileWorkflow.matches) workflow.classList.remove("WorkflowCue");
+    else if (entry.intersectionRatio >= .45) workflow.classList.add("WorkflowCue");
+  }, { threshold: [0, .45] });
   cueObserver.observe(workflow);
 }
 const portraitAlignment = new ResizeObserver(() => {
