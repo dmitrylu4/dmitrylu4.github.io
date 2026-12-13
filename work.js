@@ -387,12 +387,21 @@ function renderXeroStory(media) {
   plugin.title = translate(["Интерфейс плагина XERO", "XERO plugin interface"]);
   plugin.setAttribute("lang", "ru");
   plugin.setAttribute("sandbox", "allow-scripts allow-downloads");
-  plugin.src = "xero/index.html?v=case-5&mode=case";
-  const fullScreen = document.createElement("a");
-  fullScreen.className = "XeroFullScreen";
-  fullScreen.href = "xero/?v=quick-4";
-  fullScreen.textContent = translate(["Полная версия XERO ↗", "Full XERO studio ↗"]);
-  media.replaceWith(plugin, fullScreen);
+  const pluginUrl = new URL("xero/index.html?v=flow-6&mode=case-flow", location.href);
+  const mobileFlow = matchMedia("(max-width:528px)");
+  function resizeXero(event) {
+    // The sandboxed iframe has an opaque origin. Trust only this frame and a bounded height.
+    if (!mobileFlow.matches || event.source !== plugin.contentWindow || event.origin !== "null" ||
+      plugin.src !== pluginUrl.href || event.data?.type !== "lu4-xero-height") return;
+    const h = event.data.height;
+    if (Number.isFinite(h) && h >= 400 && h <= 10000) plugin.style.height = Math.ceil(h) + "px";
+  }
+  window.addEventListener("message", resizeXero);
+  mobileFlow.addEventListener("change", () => {
+    if (!mobileFlow.matches) plugin.style.removeProperty("height");
+  });
+  plugin.src = pluginUrl.href;
+  media.replaceWith(plugin);
 
   const poster = section(
     ["XERO в графике", "XERO in graphic design"],
@@ -408,5 +417,5 @@ function renderXeroStory(media) {
   poster.append(wrapCaseVideo(video));
 
   story.append(poster);
-  fullScreen.after(story);
+  plugin.after(story);
 }
