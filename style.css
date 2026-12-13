@@ -304,6 +304,7 @@ h1 { font-weight: 300; text-transform: uppercase; }
   .Role { margin-top: 4px; font-size: 15px; font-weight: 500; line-height: 22px; }
   .Positioning { margin-top: 22px; font-size: 15px; line-height: 23px; text-box: trim-both cap alphabetic; }
   .ToolStack { position: absolute; right: 24px; top: 241px; font-size: 12px; }
+  .ToolStack img { width: 20px; height: 20px; margin-inline-start: -4px; }
   .ToolStack > span { translate: var(--space-4) 0; }
   .StackDivider { color: inherit; }
   .Resume { margin-top: 29px; height: 14px; }
