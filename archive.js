@@ -206,27 +206,63 @@ viewerNav.ariaLabel=t('Связанные работы','Related works');
 prevWork.ariaLabel=t('Предыдущая связанная работа','Previous related work');
 nextWork.ariaLabel=t('Следующая связанная работа','Next related work');
 let series=[],position=-1,swipe=null;
+let wanted=-1,turn=0,slide=null;
+const nearby=new Map();
+function makeViewerImage(w){
+ const full=image(w.poster&&reduced.matches?w.poster:w.full,w.fullWidth,w.fullHeight,'eager',w.label);
+ full.style.maxWidth='min(94vw, '+sizeLimit(w,w.viewerWidth??w.fullWidth)+')';
+ return full;
+}
+const isViewerImage=w=>w&&!w.video&&w.id!==eyeId&&w.id!==iconStudyId;
+function warmNeighbors(){
+ nearby.clear();
+ if(viewerNav.hidden)return;
+ for(const i of [position-1,position+1]){
+  const w=series[i];
+  if(isViewerImage(w))nearby.set(w,makeViewerImage(w));
+ }
+}
 function open(w,trigger){
  origin=trigger;
  series=!graph.hidden&&trigger?.closest('.Graph')?(packs.get(w.folder)||[]):[];
- position=series.indexOf(w);
+ position=wanted=series.indexOf(w);
  const browse=position>=0&&series.length>1;
  viewerNav.hidden=!browse;
  dialog.classList.toggle('has-sequence',browse);
  showWork(w);
  graph.setViewerOpen(!graph.hidden);
  dialog.showModal();
+ warmNeighbors();
  syncClips();
 }
-function navigateWork(step){
- const target=position+step;
+async function navigateWork(step){
+ const target=wanted+step;
  if(viewerNav.hidden||target<0||target>=series.length)return;
+ wanted=target;
+ const token=++turn;
+ if(target===position)return;
+ const w=series[target];
+ const full=isViewerImage(w)?nearby.get(w)||makeViewerImage(w):null;
+ if(full&&!(full.complete&&full.naturalWidth)){
+  // Keep the current work on screen while the next file decodes.
+  try{await full.decode()}catch{}
+ }
+ if(token!==turn||!dialog.open)return;
+ const direction=Math.sign(target-position);
  position=target;
- showWork(series[position]);
+ showWork(w,full);
+ slide?.cancel();
+ if(!reduced.matches){
+  slide=viewerMedia.firstElementChild?.animate([
+   {transform:'translateX('+(direction*14)+'px)',opacity:.68},
+   {transform:'translateX(0px)',opacity:1}
+  ],{duration:230,easing:'cubic-bezier(.22,.72,.24,1)'});
+ }
+ warmNeighbors();
 }
 prevWork.onclick=()=>navigateWork(-1);
 nextWork.onclick=()=>navigateWork(1);
-function showWork(w){
+function showWork(w,preparedImage){
  q('#archive-title').textContent=w.number;
  if(!viewerNav.hidden){
   viewerPosition.textContent=(position+1)+' / '+series.length;
@@ -244,9 +280,7 @@ function showWork(w){
   const video=node('video');video.controls=true;video.muted=true;video.autoplay=true;video.loop=true;video.preload='metadata';video.playsInline=true;video.poster='assets/'+w.full;video.src='assets/'+w.video;
   video.setAttribute('aria-label',w.label);media.replaceChildren(video);
  } else {
-  const full=image(w.poster&&reduced.matches?w.poster:w.full,w.fullWidth,w.fullHeight,'eager',w.label);
-  full.style.maxWidth='min(94vw, '+sizeLimit(w,w.viewerWidth??w.fullWidth)+')';
-  media.replaceChildren(full);
+  media.replaceChildren(preparedImage||makeViewerImage(w));
   mountStudy(w,media);
  }
 
@@ -286,6 +320,6 @@ viewerMedia.addEventListener('touchend',e=>{
 },{passive:false});
 viewerMedia.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
 q('[data-close]').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{swipe=null;series=[];position=-1;viewerNav.hidden=true;dialog.classList.remove('has-sequence');syncClips();q('.ViewerMedia .IconStudy')?.dispose();q('.ViewerMedia').replaceChildren();origin?.focus({preventScroll:true});graph.setViewerOpen(false)});
+dialog.addEventListener('close',()=>{++turn;slide?.cancel();slide=null;nearby.clear();swipe=null;series=[];position=wanted=-1;viewerNav.hidden=true;dialog.classList.remove('has-sequence');syncClips();q('.ViewerMedia .IconStudy')?.dispose();q('.ViewerMedia').replaceChildren();origin?.focus({preventScroll:true});graph.setViewerOpen(false)});
 dialog.onclick=e=>{if(e.target===dialog){const a=dialog.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)dialog.close()}};
 })();
