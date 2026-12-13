@@ -289,10 +289,10 @@ h1 { font-weight: 300; text-transform: uppercase; }
   .ToolStack > span { translate: var(--space-4) 0; }
   .StackDivider { color: inherit; }
   .Resume { margin-top: 29px; height: 14px; }
-  .Workflow { margin-top: 47px; display: grid; gap: 34px; width: max-content; }
+  .Workflow { margin-top: calc(47px + var(--hero-flow-offset, 0px)); display: grid; gap: 34px; width: max-content; }
   .StepTitle { font: 500 15px/20px "IBM Plex Mono", monospace; }
   .StepBody { margin-top: 4px; font: 400 13px/18px "IBM Plex Mono", monospace; }
-  .Portrait { position: absolute; top: 297px; right: 31px; width: 142px; height: 200px; }
+  .Portrait { position: absolute; top: calc(297px + var(--hero-flow-offset, 0px)); right: 31px; width: 142px; height: 200px; }
   .PortraitCode {
     inset: var(--portrait-code-top, 6px) -10px auto 43%;
     width: auto;
@@ -302,7 +302,7 @@ h1 { font-weight: 300; text-transform: uppercase; }
   }
   .PortraitCode pre { font-size: 7px; line-height: 10px; }
   .PortraitCodeSequence { gap: 14px; padding-bottom: 20px; }
-  .Projects { margin-top: 55px; }
+  .Projects { margin-top: calc(55px - var(--hero-flow-offset, 0px)); }
   .ProjectsTitle { margin-bottom: 24px; }
   .ProjectList { display: flex; flex-direction: column; gap: 44px; }
   .ProjectDescription { color: var(--color-secondary); line-height: 22px; text-box: trim-both cap alphabetic; }
@@ -323,14 +323,18 @@ h1 { font-weight: 300; text-transform: uppercase; }
 @media (max-width: 365px) {
   .Home { padding-inline: 18px; }
   .ToolStack { right: 18px; }
-  .Portrait { right: 18px; width: 116px; height: 164px; top: 323px; }
+  .Portrait { right: 18px; width: 116px; height: 164px; top: calc(323px + var(--hero-flow-offset, 0px)); }
   .StepBody { font-size: 12px; }
 }
 @media (max-width: 325px) {
   .ToolStack { position: static; margin-top: 12px; margin-left: auto; }
-  .Workflow { margin-top: 20px; }
-  .Portrait { top: 345px; width: 101px; height: 142px; }
+  .Workflow { margin-top: calc(20px + var(--hero-flow-offset, 0px)); }
+  .Portrait { top: calc(345px + var(--hero-flow-offset, 0px)); width: 101px; height: 142px; }
 }
+/* Balance the space around the workflow and portrait without moving Projects. */
+@media (max-width: 650px) { .Home { --hero-flow-offset: 10px; } }
+@media (max-width: 365px) { .Home { --hero-flow-offset: 6px; } }
+@media (max-width: 325px) { .Home { --hero-flow-offset: 18px; } }
 @keyframes ScaleSweep {
   from { transform: translateX(-52px); }
   to { transform: translateX(52px); }
