@@ -387,12 +387,12 @@ function renderXeroStory(media) {
   plugin.title = translate(["Интерфейс плагина XERO", "XERO plugin interface"]);
   plugin.setAttribute("lang", "ru");
   plugin.setAttribute("sandbox", "allow-scripts allow-downloads");
-  plugin.src = "xero/index.html?v=quick-4";
+  plugin.src = "xero/index.html?v=case-5&mode=case";
   const fullScreen = document.createElement("a");
   fullScreen.className = "XeroFullScreen";
   fullScreen.href = "xero/?v=quick-4";
-  fullScreen.textContent = translate(["Открыть XERO на весь экран ↗", "Open XERO full screen ↗"]);
-  media.replaceWith(fullScreen, plugin);
+  fullScreen.textContent = translate(["Полная версия XERO ↗", "Full XERO studio ↗"]);
+  media.replaceWith(plugin, fullScreen);
 
   const poster = section(
     ["XERO в графике", "XERO in graphic design"],
@@ -408,5 +408,5 @@ function renderXeroStory(media) {
   poster.append(wrapCaseVideo(video));
 
   story.append(poster);
-  plugin.after(story);
+  fullScreen.after(story);
 }

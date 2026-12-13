@@ -440,5 +440,8 @@ h1 { font-weight: 300; text-transform: uppercase; }
 .XeroFullScreen {display:none}
 @media (max-width:550px) {
   .XeroFullScreen {display:inline-flex;align-items:center;margin-top:18px;min-height:44px;color:var(--color-accent);font-size:12px;}
-  .XeroFullScreen + .XeroPlugin {margin-top:0;}
+  .XeroFullScreen {margin-top:2px;}
+}
+@media (max-width:528px) {
+  .XeroPlugin {height:clamp(630px, calc(48vw + 470px), 700px);margin-top:24px;}
 }

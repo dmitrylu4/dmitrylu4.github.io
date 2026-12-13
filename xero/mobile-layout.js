@@ -1,5 +1,6 @@
 (() => {
   const panel = document.querySelector(".MobileQuick");
+  document.documentElement.classList.toggle("CaseDemo", new URLSearchParams(location.search).get("mode") === "case");
   const compact = matchMedia("(max-width:480px)");
   const play = document.querySelector("#play");
   const fields = ["mix", "scale", "contrast", "grain"].map(id => {
