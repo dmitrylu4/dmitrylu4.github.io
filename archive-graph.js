@@ -9,7 +9,7 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
  plus.ariaLabel=t('Приблизить','Zoom in');
  const groups=new Map(),edges=[],points=[];
  const tags=[/логотип|фирменный знак/i,/шрифт|типограф/i,/баннер/i,/визитк/i,/фирменн.*паттерн/i,/фирменн.*футболк/i,/^сайт_|интерфейс|главная страница сайта|архитектура сайта/i,/айдентик/i];
- let zoom=1,fit=1,x=0,y=0,width=0,height=0,active=null;
+ let zoom=1,fit=1,x=0,y=0,width=0,height=0,active=null,viewerOpen=false;
  const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  function line(a,b,cross=false){
@@ -48,7 +48,7 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
    el.onpointerenter=e=>{if(!pointers.size&&!touches.size&&e.pointerType!=='touch')highlight(p)};
    el.onpointerleave=()=>{if(!pointers.size&&!touches.size&&active===p)highlight(null)};
    el.onfocus=()=>{
-    if(!el.matches(':focus-visible'))return;
+    if(viewerOpen||!el.matches(':focus-visible'))return;
     highlight(p);
     const u=x+p.x*fit*zoom,v=y+p.y*fit*zoom;
     if(u<24||v<24||u>width-24||v>height-24)center(p);
@@ -212,6 +212,7 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
  new ResizeObserver(()=>{if(!root.hidden&&(width!==stage.clientWidth||height!==stage.clientHeight))layout()}).observe(stage);
  return {
   get hidden(){return root.hidden},
+  setViewerOpen(open){viewerOpen=open},
   show(starts){
    if(!points.length)build();
    document.body.classList.add('GraphOpen');root.hidden=false;layout();

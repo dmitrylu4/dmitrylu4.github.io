@@ -200,17 +200,40 @@ scale.oninput=()=>scrollTo({top:scale.valueAsNumber*distance()/1000,behavior:'in
 window.addEventListener('scroll',updateScale,{passive:true});
 new ResizeObserver(updateScale).observe(wall);
 if(location.hash==='#graph')graphMode.click();
-let currentWork=-1;
+const viewerNav=q('.ViewerNav'),prevWork=q('[data-viewer-prev]'),nextWork=q('[data-viewer-next]'),viewerPosition=q('.ViewerPosition');
+const viewerMedia=q('.ViewerMedia');
+viewerNav.ariaLabel=t('Связанные работы','Related works');
+prevWork.ariaLabel=t('Предыдущая связанная работа','Previous related work');
+nextWork.ariaLabel=t('Следующая связанная работа','Next related work');
+let series=[],position=-1,swipe=null;
 function open(w,trigger){
  origin=trigger;
- showWork(works.indexOf(w));
+ series=!graph.hidden&&trigger?.closest('.Graph')?(packs.get(w.folder)||[]):[];
+ position=series.indexOf(w);
+ const browse=position>=0&&series.length>1;
+ viewerNav.hidden=!browse;
+ dialog.classList.toggle('has-sequence',browse);
+ showWork(w);
+ graph.setViewerOpen(!graph.hidden);
  dialog.showModal();
  syncClips();
 }
-function showWork(index){
- currentWork=index;
- const w=works[index];
+function navigateWork(step){
+ const target=position+step;
+ if(viewerNav.hidden||target<0||target>=series.length)return;
+ position=target;
+ showWork(series[position]);
+}
+prevWork.onclick=()=>navigateWork(-1);
+nextWork.onclick=()=>navigateWork(1);
+function showWork(w){
  q('#archive-title').textContent=w.number;
+ if(!viewerNav.hidden){
+  viewerPosition.textContent=(position+1)+' / '+series.length;
+  viewerPosition.ariaLabel=t('Работа '+(position+1)+' из '+series.length,'Work '+(position+1)+' of '+series.length);
+  prevWork.disabled=position===0;
+  nextWork.disabled=position===series.length-1;
+ }
  const media=q('.ViewerMedia');
  media.querySelector('.IconStudy')?.dispose();
  if(w.id===eyeId){
@@ -230,13 +253,39 @@ function showWork(index){
  dialog.scrollTop=0;
 }
 dialog.addEventListener('keydown',e=>{
- if(graph.hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('video'))return;
+ if(viewerNav.hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('video'))return;
  const step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
  if(!step)return;
  e.preventDefault();
- showWork((currentWork+step+works.length)%works.length);
+ navigateWork(step);
 });
+// Keep native video controls, vertical movement, and two-finger pinch separate.
+viewerMedia.addEventListener('touchstart',e=>{
+ swipe=null;
+ if(viewerNav.hidden||e.touches.length!==1||e.target.closest('video')||(window.visualViewport?.scale||1)>1.02)return;
+ const t=e.changedTouches[0];swipe={id:t.identifier,x:t.clientX,y:t.clientY,axis:null};
+},{passive:true});
+viewerMedia.addEventListener('touchmove',e=>{
+ if(!swipe)return;
+ if(e.touches.length!==1){swipe=null;return}
+ const t=Array.from(e.changedTouches).find(t=>t.identifier===swipe.id);
+ if(!t)return;
+ const dx=Math.abs(t.clientX-swipe.x),dy=Math.abs(t.clientY-swipe.y);
+ if(!swipe.axis&&Math.max(dx,dy)>9)swipe.axis=dx>dy*1.25?'horizontal':'vertical';
+ if(swipe.axis==='horizontal'&&e.cancelable)e.preventDefault();
+},{passive:false});
+viewerMedia.addEventListener('touchend',e=>{
+ const start=swipe;swipe=null;
+ if(!start||start.axis==='vertical')return;
+ const t=Array.from(e.changedTouches).find(t=>t.identifier===start.id);
+ if(!t)return;
+ const dx=t.clientX-start.x,dy=t.clientY-start.y;
+ if(Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.3)return;
+ if(e.cancelable)e.preventDefault();
+ navigateWork(dx<0?1:-1);
+},{passive:false});
+viewerMedia.addEventListener('touchcancel',()=>{swipe=null},{passive:true});
 q('[data-close]').onclick=()=>dialog.close();
-dialog.addEventListener('close',()=>{syncClips();q('.ViewerMedia .IconStudy')?.dispose();q('.ViewerMedia').replaceChildren();origin?.focus({preventScroll:true})});
+dialog.addEventListener('close',()=>{swipe=null;series=[];position=-1;viewerNav.hidden=true;dialog.classList.remove('has-sequence');syncClips();q('.ViewerMedia .IconStudy')?.dispose();q('.ViewerMedia').replaceChildren();origin?.focus({preventScroll:true});graph.setViewerOpen(false)});
 dialog.onclick=e=>{if(e.target===dialog){const a=dialog.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)dialog.close()}};
 })();
