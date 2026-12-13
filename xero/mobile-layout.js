@@ -7,6 +7,14 @@
   const play = document.querySelector("#play");
   const tabs = [...root.querySelectorAll(".control-tabs button")];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+  const output = document.getElementById("panel-output");
+  const outputSlot = document.createComment("desktop: panel-output");
+  output.before(outputSlot);
+  const outputGroup = document.createElement("details");
+  outputGroup.className = "FlowOutput";
+  const outputSummary = document.createElement("summary");
+  outputSummary.textContent = "Настройки вывода";
+  outputGroup.append(outputSummary);
   const sectionNames = ["Фактура и ось", "Движение оттиска", "Сохранить оттиск"];
   const groups = [...root.querySelectorAll(".settings-group")].map(group => [group, group.open]);
   const fields = ["mix", "scale", "contrast", "grain"].map(id => {
@@ -31,6 +39,13 @@
       if (!compact.matches && field.parentElement === panel) slot.after(field);
     }
     if (caseFlow) {
+      if (expanded && output.parentElement !== outputGroup) {
+        outputSlot.after(outputGroup);
+        outputGroup.append(output);
+      } else if (!expanded && output.parentElement === outputGroup) {
+        outputSlot.after(output);
+        outputGroup.remove();
+      }
       panels.forEach((section, i) => {
         section.hidden = !expanded && tabs[i].getAttribute("aria-selected") !== "true";
         if (expanded) {

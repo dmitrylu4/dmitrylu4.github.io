@@ -53,7 +53,7 @@
       (event.origin === location.origin || (
         event.origin === "null" && frame.classList.contains("XeroPlugin") &&
         frame.getAttribute("sandbox") === "allow-scripts allow-downloads" &&
-        frame.src === new URL("xero/index.html?v=flow-6&mode=case-flow", scriptUrl).href
+        frame.src === new URL("xero/index.html?v=out-7&mode=case-flow", scriptUrl).href
       ))
     )) {
       hideCursorPixel();
