@@ -101,3 +101,5 @@
 @media print { .CvSkillsGroup { display: none; } }
 
 .CvAgentUse { margin-top: 8px; color: var(--color-secondary); font-size: 13px; }
+
+.CvSkillsGroup .CvAgentUse + .CvAgentUse { margin-top: 6px; }
