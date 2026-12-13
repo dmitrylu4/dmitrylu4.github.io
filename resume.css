@@ -95,3 +95,7 @@
 
 .CvEarlier { margin-top: 6px; color: var(--color-secondary); }
 @media print { .CvEarlier { margin-top: 4pt; color: #333; } }
+
+.CvSkillsGroup + .CvSkillsGroup { margin-top: 16px; }
+.CvSkillHeading { margin: 0 0 7px; color: var(--color-secondary); font-size: 13px; font-weight: 500; }
+@media print { .CvSkillsGroup { display: none; } }
