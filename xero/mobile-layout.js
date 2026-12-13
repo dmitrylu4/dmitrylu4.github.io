@@ -7,14 +7,29 @@
   const play = document.querySelector("#play");
   const tabs = [...root.querySelectorAll(".control-tabs button")];
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
-  const output = document.getElementById("panel-output");
-  const outputSlot = document.createComment("desktop: panel-output");
-  output.before(outputSlot);
-  const outputGroup = document.createElement("details");
-  outputGroup.className = "FlowOutput";
-  const outputSummary = document.createElement("summary");
-  outputSummary.textContent = "Настройки вывода";
-  outputGroup.append(outputSummary);
+  function sectionDisclosure(section, label, className) {
+    const slot = document.createComment("desktop: " + section.id);
+    section.before(slot);
+    const group = document.createElement("details");
+    group.className = className;
+    const summary = document.createElement("summary");
+    const svgNS = "http://www.w3.org/2000/svg";
+    const chevron = document.createElementNS(svgNS, "svg");
+    chevron.setAttribute("viewBox", "0 0 16 16");
+    chevron.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", "M3 6l5 5 5-5");
+    chevron.append(path);
+    summary.append(label, chevron);
+    group.append(summary);
+    return { section, slot, group };
+  }
+  const motion = sectionDisclosure(document.getElementById("panel-video"), "Настройки движения", "FlowMotion");
+  const output = sectionDisclosure(document.getElementById("panel-output"), "Настройки вывода", "FlowOutput");
+  const actions = document.getElementById("shuffle").closest(".row");
+  const actionsSlot = document.createComment("desktop: texture actions");
+  actions.before(actionsSlot);
+  const textureBody = document.querySelector("#panel-texture .settings-group-body");
   const sectionNames = ["Фактура и ось", "Движение оттиска", "Сохранить оттиск"];
   const groups = [...root.querySelectorAll(".settings-group")].map(group => [group, group.open]);
   const fields = ["mix", "scale", "contrast", "grain"].map(id => {
@@ -98,13 +113,17 @@
       if (!compact.matches && field.parentElement === panel) slot.after(field);
     }
     if (caseFlow) {
-      if (expanded && output.parentElement !== outputGroup) {
-        outputSlot.after(outputGroup);
-        outputGroup.append(output);
-      } else if (!expanded && output.parentElement === outputGroup) {
-        outputSlot.after(output);
-        outputGroup.remove();
+      for (const {section, slot, group} of [motion, output]) {
+        if (expanded && section.parentElement !== group) {
+          slot.after(group);
+          group.append(section);
+        } else if (!expanded && section.parentElement === group) {
+          slot.after(section);
+          group.remove();
+        }
       }
+      if (expanded && actions.parentElement !== textureBody) textureBody.append(actions);
+      if (!expanded && actions.parentElement === textureBody) actionsSlot.after(actions);
       panels.forEach((section, i) => {
         section.hidden = !expanded && tabs[i].getAttribute("aria-selected") !== "true";
         if (expanded) {
@@ -117,7 +136,7 @@
           section.removeAttribute("aria-label");
         }
       });
-      for (const [group, initial] of groups) group.open = expanded || initial;
+      for (const [group, initial] of groups) group.open = !expanded && initial;
     }
     if (/^(▶︎ Движение|Запустить движение)$/.test(play.textContent.trim())) {
       play.textContent = compact.matches ? "▶︎ Движение" : "Запустить движение";
