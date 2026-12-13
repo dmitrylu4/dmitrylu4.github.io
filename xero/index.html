@@ -42,8 +42,30 @@
 ::selection{background:var(--accent);color:var(--ink);}
 @media(max-width:620px){.workspace{grid-template-columns:250px minmax(0,1fr);gap:12px;}.controls{padding-right:12px;}#plugin-root > fig-content{padding-inline:12px !important;}.preview-actions{gap:6px;}#plugin-root .preview-actions fig-button{white-space:normal;line-height:15px;min-height:40px;height:auto;padding:6px;}#plugin-root > fig-footer{padding-inline:12px;}#caption{font-size:9px;}}
 @media(max-width:480px){.brand-copy{display:none;}.workspace{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:10px;}.controls{padding-right:8px;}.control-tabs button{font-size:9px;}#export-summary{font-size:10px;}#plugin-root #undo{padding-inline:7px;}.footer-actions{gap:6px;}#plugin-root .footer-actions fig-button{font-size:10px !important;}}
+
+/* iOS zooms the entire host page when a small editable input takes focus. */
+@media(max-width:480px){
+  #plugin-root > header{min-height:0;height:68px;padding-block:8px;}
+  #plugin-root .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(192px,32vh,232px) minmax(0,1fr);gap:12px;}
+  #plugin-root #preview-pane{grid-column:1;grid-row:1;}
+  #plugin-root .controls{grid-column:1;grid-row:2;padding:0;border-right:0;border-top:1px solid var(--rule);}
+  #plugin-root .source-block{padding-block:8px;max-height:none;overflow:visible;}
+  #plugin-root .source-body{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  #plugin-root #load, #plugin-root #download-figma, #plugin-root #close-plugin{display:none !important;}
+  #plugin-root #upload-computer{margin:0;min-height:44px;}
+  #plugin-root #source-name{margin:0;order:1;}
+  #plugin-root .footer-actions{grid-template-columns:1fr;}
+  #plugin-root .preview-actions{margin-block:5px 3px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  #plugin-root .preview-actions fig-button{min-width:0;}
+  #plugin-root .control-tabs button{font-size:10px;}
+  #plugin-root fig-input-number input, #plugin-root input:is([type=text],[type=number]){
+    font-size:16px !important;min-height:36px;
+  }
+  #plugin-root fig-slider input[type=range]{min-height:44px;touch-action:pan-y pinch-zoom;}
+}
+@media(max-width:480px){.UploadDesktop{display:none}.UploadMobile{display:inline !important}}
 </style><link rel="stylesheet" href="../cursor.css">
-  <script defer src="../cursor.js?v=release-2"></script>
+  <script defer src="../cursor.js?v=mobile-3"></script>
 </head><body><div id="plugin-root">
 <header><div class="brand" role="img" aria-label="XERO.EXE"><svg aria-hidden="true" width="521" height="159" viewBox="0 0 521 159" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M0 158.031V124.915H21.4279V83.0333H42.8559V74.7543H21.4279V33.3594H0V0H30.9244V20.9409H52.3524V62.5793H64.5273V20.9409H85.9553V0H117.123V33.3594H95.4517V74.7543H74.0238V83.0333H95.4517V124.915H117.123V158.031H85.9553V137.334H64.5273V95.4517H52.3524V137.334H30.9244V158.031H0Z" fill="#080909"/>
@@ -58,7 +80,7 @@
 <path d="M338.909 158.031V137.334H317.481V20.9409H338.909V0H412.933V20.9409H434.604V54.0568H403.437V33.3594H348.406V62.5793H391.505V95.4517H348.406V124.915H403.437V103.974H434.604V137.334H412.933V158.031H338.909Z" fill="#080909"/>
 </svg>
 </div><div class="brand-copy"><span>PRINT DISTORTION LAB</span><br>PLUGIN FOR FIGMA</div><button id="close-plugin" aria-label="Закрыть плагин">×</button></header>
-<fig-content><div class="workspace"><aside class="controls" aria-label="Настройки XERO"><div class="source-block"><div class="window-title">ИСТОЧНИК<div class="title-stripes" aria-hidden="true"></div></div><div class="source-body"><fig-button variant="secondary" id="load">Взять выбранный слой</fig-button><div id="source-name">Проверяю выбранный слой…</div><fig-button variant="secondary" id="upload-computer">Загрузить с компьютера</fig-button><fig-image id="upload" upload hidden></fig-image></div></div>
+<fig-content><div class="workspace"><aside class="controls" aria-label="Настройки XERO"><div class="source-block"><div class="window-title">ИСТОЧНИК<div class="title-stripes" aria-hidden="true"></div></div><div class="source-body"><fig-button variant="secondary" id="load">Взять выбранный слой</fig-button><div id="source-name">Проверяю выбранный слой…</div><fig-button variant="secondary" id="upload-computer"><span class="UploadDesktop">Загрузить с компьютера</span><span class="UploadMobile" style="display:none">Выбрать фото</span></fig-button><fig-image id="upload" upload hidden></fig-image></div></div>
 <nav class="control-tabs" role="tablist" aria-label="Настройки XERO"><button id="tab-texture" role="tab" aria-selected="true" aria-controls="panel-texture">Эффект</button><button id="tab-video" role="tab" aria-selected="false" aria-controls="panel-video" tabindex="-1">Настройки видео</button><button id="tab-output" role="tab" aria-selected="false" aria-controls="panel-output" tabindex="-1">Вывод</button></nav>
 <section class="tab-panel" id="panel-texture" role="tabpanel" aria-labelledby="tab-texture"><details class="settings-group" open><summary>Фактура<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></summary><div class="settings-group-body"><fig-field><label>Тип фактуры</label><fig-dropdown id="preset"><option value="Reference">Органическая печать</option><option value="Hybrid">Сбой ксерокса</option><option value="Worms">Лабиринт</option></fig-dropdown></fig-field><fig-field class="switch-row"><label>Инверсия</label><fig-switch id="invert" aria-label="Инверсия"></fig-switch></fig-field><fig-field><label>Сила эффекта</label><fig-slider id="mix" text step="0.1" min="0" max="100" value="100"></fig-slider></fig-field>
 <fig-field><label>Масштаб фактуры</label><fig-slider id="scale" text step="0.1" min="2" max="24" value="6"></fig-slider></fig-field>

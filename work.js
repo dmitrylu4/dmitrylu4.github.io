@@ -135,6 +135,84 @@ const params = new URLSearchParams(location.search);
 const english = params.get("lang") !== "ru";
 const translate = value => Array.isArray(value) ? value[Number(english)] : value;
 const key = params.get("project");
+
+// Project footage is an inline illustration, not a native full-screen player.
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const caseClips = new Map();
+const caseObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const state = caseClips.get(entry.target);
+        state.visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+        syncCaseVideo(entry.target);
+      }
+    }, { threshold: [0, 0.25] })
+  : null;
+
+function playCaseVideo(video) {
+  video.play().catch(() => {
+    // Low Power Mode and some embedded browsers require a manual tap.
+    caseClips.get(video).updateButton();
+  });
+}
+
+function syncCaseVideo(video) {
+  const state = caseClips.get(video);
+  if (!state.visible || document.hidden || state.paused || (reducedMotion.matches && !state.enabled)) {
+    video.pause();
+  } else {
+    playCaseVideo(video);
+  }
+}
+
+function wrapCaseVideo(video) {
+  video.controls = false;
+  video.defaultMuted = video.muted = video.loop = video.playsInline = true;
+  video.disablePictureInPicture = true;
+  video.disableRemotePlayback = true;
+  video.preload = video.poster ? "none" : "metadata";
+  const wrap = document.createElement("div");
+  wrap.className = "CaseMotion";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "CaseMotionToggle";
+  const state = {
+    visible: !caseObserver,
+    paused: false,
+    enabled: false,
+    updateButton() {
+      const idle = video.paused || video.ended;
+      button.textContent = idle ? translate(["Включить анимацию", "Play animation"]) : translate(["Пауза", "Pause"]);
+      button.setAttribute("aria-label", button.textContent + ": " + video.getAttribute("aria-label"));
+    },
+  };
+  caseClips.set(video, state);
+  button.onclick = () => {
+    state.paused = !video.paused;
+    state.enabled = !state.paused;
+    if (state.paused) video.pause();
+    else playCaseVideo(video);
+    state.updateButton();
+  };
+  for (const event of ["play", "pause", "ended"]) video.addEventListener(event, state.updateButton);
+  state.updateButton();
+  wrap.append(video, button);
+  if (caseObserver) caseObserver.observe(video);
+  return wrap;
+}
+
+for (const target of [document, reducedMotion]) {
+  target.addEventListener(target === document ? "visibilitychange" : "change", () => {
+    for (const video of caseClips.keys()) syncCaseVideo(video);
+  });
+}
+
+const kopitronSizes = {
+  1239063365: [1400, 1232], 1239067457: [2800, 2128],
+  1239068991: [2176, 2176], 1239069383: [2800, 1792],
+  1239071122: [2800, 1792], 1239072151: [2800, 1792], 1239072874: [2176, 2176],
+};
+
 const project = Object.hasOwn(projects, key) ? projects[key] : null;
 if (!english) {
   document.documentElement.lang = "ru";
@@ -171,16 +249,13 @@ if (project) {
     if (item.video) {
       media.src = `assets/${item.video}`;
       media.poster = `assets/${item.poster}`;
-      media.controls = true;
-      media.playsInline = true;
-      media.preload = "none";
       media.setAttribute("aria-label", caption.textContent);
     } else {
       media.src = `assets/${item.image}`;
       media.alt = caption.textContent;
       media.loading = "lazy";
     }
-    figure.append(media, caption);
+    figure.append(item.video ? wrapCaseVideo(media) : media, caption);
     document.querySelector(".WorkMedia").append(figure);
   }
 
@@ -198,24 +273,13 @@ if (project) {
         panel.poster = path + ".webp";
         panel.src = path + ".mp4";
         panel.setAttribute("aria-label", translate(label));
-        panel.muted = panel.loop = panel.controls = panel.playsInline = true;
-        panel.preload = "none";
       } else {
         panel.loading = index ? "lazy" : "eager";
         panel.alt = translate(label);
         panel.src = path + ".webp";
       }
-      gallery.append(panel);
+      gallery.append(animated ? wrapCaseVideo(panel) : panel);
     });
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        for (const { target, intersectionRatio } of entries) {
-          if (intersectionRatio >= 0.35) target.play().catch(() => {});
-          else target.pause();
-        }
-      }, { threshold: [0, 0.35] });
-      gallery.querySelectorAll("video").forEach(video => observer.observe(video));
-    }
   }
 
   if (key === "humi") {
@@ -230,7 +294,7 @@ if (project) {
         gallery.append(image);
       } else {
         const player = document.createElement("iframe");
-        player.src = `https://player.vimeo.com/video/${item}?badge=0&autopause=0&muted=1&autoplay=1&loop=1&controls=0&dnt=1`;
+        player.src = `https://player.vimeo.com/video/${item}?badge=0&autopause=0&muted=1&autoplay=${reducedMotion.matches ? 0 : 1}&loop=1&controls=${reducedMotion.matches ? 1 : 0}&playsinline=1&dnt=1`;
         player.title = english ? "Humi animation" : "Анимация Humi";
         player.loading = "lazy";
         player.allow = "autoplay; fullscreen";
@@ -258,25 +322,10 @@ if (project) {
       const video = document.createElement("video");
       video.src = `assets/kopitron/${item}.mp4`;
       video.setAttribute("aria-label", english ? "Kopitron demo" : "Демонстрация Копитрона");
-      video.controls = true;
-      video.playsInline = true;
-      video.muted = true;
-      video.loop = true;
-      video.preload = "metadata";
-      gallery.append(video);
+      [video.width, video.height] = kopitronSizes[item];
+      video.poster = `assets/kopitron/${item}-poster.jpg`;
+      gallery.append(wrapCaseVideo(video));
     }
-
-    const videoObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const video = entry.target;
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      }
-    }, { threshold: 0.6 });
-    gallery.querySelectorAll("video").forEach(video => videoObserver.observe(video));
   }
 
   if (key === "xero") {
@@ -338,7 +387,7 @@ function renderXeroStory(media) {
   plugin.title = translate(["Интерфейс плагина XERO", "XERO plugin interface"]);
   plugin.setAttribute("lang", "ru");
   plugin.setAttribute("sandbox", "allow-scripts allow-downloads");
-  plugin.src = "xero/index.html?v=release-2";
+  plugin.src = "xero/index.html?v=mobile-3";
   media.replaceWith(plugin);
 
   const poster = section(
@@ -348,12 +397,12 @@ function renderXeroStory(media) {
   );
   const video = document.createElement("video");
   video.src = "assets/xero-poster.mp4";
-  video.controls = true;
-  video.loop = true;
-  video.playsInline = true;
-  video.preload = "metadata";
+  video.width = 1080;
+  video.height = 1350;
+  video.poster = "assets/xero-poster-cover.png";
   video.setAttribute("aria-label", translate(["Анимационная афиша XERO.EXE", "Animated XERO.EXE poster"]));
-  poster.append(video);
+  poster.append(wrapCaseVideo(video));
+
   story.append(poster);
   plugin.after(story);
 }
