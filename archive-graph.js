@@ -45,8 +45,8 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
    el.append(img);plane.append(el);
    const p={w,el,group,tag:tags.findIndex(re=>re.test(w.title))};
    group.push(p);points.push(p);
-   el.onpointerenter=e=>{if(!pointers.size&&e.pointerType!=='touch')highlight(p)};
-   el.onpointerleave=()=>{if(!pointers.size&&active===p)highlight(null)};
+   el.onpointerenter=e=>{if(!pointers.size&&!touches.size&&e.pointerType!=='touch')highlight(p)};
+   el.onpointerleave=()=>{if(!pointers.size&&!touches.size&&active===p)highlight(null)};
    el.onfocus=()=>{
     if(!el.matches(':focus-visible'))return;
     highlight(p);
@@ -99,10 +99,15 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
  }
  const bounds={};
  let portrait=false;
- function layout(){
+ function layout(resetView=false){
   if(root.hidden)return;
+  const previousWidth=width,previousHeight=height,oldScale=fit*zoom;
+  let sceneX=(previousWidth/2-x)/oldScale,sceneY=(previousHeight/2-y)/oldScale;
+  const keep=!resetView&&previousWidth>0&&previousHeight>0&&zoom>1;
   width=stage.clientWidth;height=stage.clientHeight;
+  if(!width||!height)return;
   if(portrait!==(height>width)){
+   [sceneX,sceneY]=[sceneY,sceneX];
    portrait=!portrait;
    for(const p of points){
     [p.x,p.y]=[p.y,p.x];
@@ -117,51 +122,92 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
   bounds.left=Math.min(...xx)-30;bounds.right=Math.max(...xx)+30;
   bounds.top=Math.min(...yy)-30;bounds.bottom=Math.max(...yy)+30;
   fit=Math.min(width/(bounds.right-bounds.left),height/(bounds.bottom-bounds.top));
-  zoom=1;x=(width-fit*(bounds.left+bounds.right))/2;y=(height-fit*(bounds.top+bounds.bottom))/2;draw();
+  if(keep){
+   x=width/2-sceneX*fit*zoom;y=height/2-sceneY*fit*zoom;
+  }else{
+   zoom=1;x=(width-fit*(bounds.left+bounds.right))/2;y=(height-fit*(bounds.top+bounds.bottom))/2;
+  }
+  draw();
  }
  function center(p){
   x=width/2-p.x*fit*zoom;y=height/2-p.y*fit*zoom;draw();
  }
- function scale(k,u=width/2,v=height/2){
+ function scale(k,u=width/2,v=height/2,nextX=u,nextY=v){
   const next=clamp(zoom*k,1,Math.max(6,3/fit));
-  x=u+(x-u)*next/zoom;y=v+(y-v)*next/zoom;zoom=next;
-  if(zoom===1)layout();else draw();
+  if(next===1){layout(true);return}
+  x=nextX+(x-u)*next/zoom;y=nextY+(y-v)*next/zoom;zoom=next;
+  draw();
  }
- minus.onclick=()=>scale(1/1.6);plus.onclick=()=>scale(1.6);reset.onclick=layout;
+ minus.onclick=()=>scale(1/1.6);plus.onclick=()=>scale(1.6);reset.onclick=()=>layout(true);
  stage.addEventListener('wheel',e=>{
   e.preventDefault();
   const r=stage.getBoundingClientRect();
   scale(Math.exp(-clamp(e.deltaY,-150,150)*.0035),e.clientX-r.left,e.clientY-r.top);
  },{passive:false});
  const pointers=new Map();
- let dragged=false,start;
+ let touches=new Map(),dragged=false,start;
  function point(e){return {x:e.clientX,y:e.clientY}}
  stage.onpointerdown=e=>{
-  if(e.button!==0)return;
+  if(e.pointerType==='touch'||e.button!==0)return;
   if(!pointers.size){dragged=false;start=point(e)}
   pointers.set(e.pointerId,point(e));
-  if(pointers.size>1)dragged=true;
  };
  stage.onpointermove=e=>{
   const prev=pointers.get(e.pointerId);
   if(!prev)return;
   const now=point(e);
   if(!dragged&&distance(start,now)<5)return;
-  dragged=true;stage.setPointerCapture(e.pointerId);highlight(null);
+  if(!dragged){dragged=true;stage.setPointerCapture(e.pointerId);highlight(null)}
   pointers.set(e.pointerId,now);
-  const other=[...pointers.values()].find(p=>p!==now);
-  if(other){
-   const r=stage.getBoundingClientRect();
-   scale(distance(now,other)/Math.max(1,distance(prev,other)),other.x-r.left,other.y-r.top);
-  }else{x+=now.x-prev.x;y+=now.y-prev.y;draw()}
+  x+=now.x-prev.x;y+=now.y-prev.y;draw();
  };
  const release=e=>pointers.delete(e.pointerId);
  window.addEventListener('pointerup',release);
  window.addEventListener('pointercancel',release);
+
+ // Handle the graph's gestures directly; don't hand a two-finger gesture to page zoom.
+ const onStage=list=>new Map(Array.from(list).filter(t=>stage.contains(t.target)).map(t=>[t.identifier,point(t)]));
+ const stopNative=e=>{if(e.cancelable)e.preventDefault()};
+ stage.addEventListener('touchstart',e=>{
+  const current=onStage(e.touches);
+  if(!touches.size){dragged=false;start=current.values().next().value}
+  if(current.size>=2){stopNative(e);dragged=true;highlight(null)}
+  touches=current;
+ },{passive:false});
+ stage.addEventListener('touchmove',e=>{
+  const current=onStage(e.touches);
+  if(!current.size)return;
+  const pair=[...current].filter(([id])=>touches.has(id)).slice(0,2);
+  if(current.size>=2){
+   stopNative(e);dragged=true;
+   if(pair.length===2){
+    const [[aId,a],[bId,b]]=pair,pa=touches.get(aId),pb=touches.get(bId);
+    const r=stage.getBoundingClientRect();
+    const oldX=(pa.x+pb.x)/2-r.left,oldY=(pa.y+pb.y)/2-r.top;
+    const newX=(a.x+b.x)/2-r.left,newY=(a.y+b.y)/2-r.top;
+    scale(distance(a,b)/Math.max(1,distance(pa,pb)),oldX,oldY,newX,newY);
+   }
+  }else if(pair.length){
+   const [[id,now]]=pair,previous=touches.get(id);
+   if(dragged||start&&distance(start,now)>=5){
+    stopNative(e);
+    if(!dragged){dragged=true;highlight(null)}
+    x+=now.x-previous.x;y+=now.y-previous.y;draw();
+   }else return;
+  }
+  touches=current;
+ },{passive:false});
+ function endTouches(e){
+  if(dragged)stopNative(e);
+  touches=onStage(e.touches);
+ }
+ stage.addEventListener('touchend',endTouches,{passive:false});
+ stage.addEventListener('touchcancel',endTouches,{passive:false});
+ for(const type of ['gesturestart','gesturechange','gestureend'])stage.addEventListener(type,stopNative,{passive:false});
  stage.onkeydown=e=>{
   if(e.key==='+'||e.key==='=')scale(1.6);
   if(e.key==='-')scale(1/1.6);
-  if(e.key==='0')layout();
+  if(e.key==='0')layout(true);
  };
  new ResizeObserver(()=>{if(!root.hidden&&(width!==stage.clientWidth||height!==stage.clientHeight))layout()}).observe(stage);
  return {
@@ -179,6 +225,6 @@ function createArchiveGraph({works,open,t,eyeId,eyeStudy,reduced}){
    });
    wires.animate([{opacity:0},{opacity:1}],{duration:700});
   },
-  hide(){root.hidden=true;document.body.classList.remove('GraphOpen');highlight(null);pointers.clear()}
+  hide(){root.hidden=true;document.body.classList.remove('GraphOpen');highlight(null);pointers.clear();touches.clear()}
  };
 }
