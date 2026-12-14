@@ -274,6 +274,16 @@ html:has(.ArchiveShell) {scroll-padding-top:64px}
 .ArchiveViewer.has-sequence .ViewerMedia .EyeStudy {width:min(1080px,94vw,calc(94dvh - 96px));}
 .ArchiveViewer.has-sequence .ViewerMedia:not(:has(video)) {touch-action:pan-y pinch-zoom;}
 
+/* Reserve the same artwork stage and navigation row for every mobile slide. */
+@media (width < 900px) {
+  .ArchiveViewer.has-sequence {width:94vw;height:94svh;max-height:94svh;overflow:hidden;}
+  .ArchiveViewer.has-sequence .ViewerContent {height:100%;display:grid;grid-template-rows:44px minmax(0,1fr) 48px;}
+  .ArchiveViewer.has-sequence .ViewerMedia {min-width:0;min-height:0;display:grid;place-items:center;}
+  .ArchiveViewer.has-sequence .ViewerMedia :is(img,video) {max-height:calc(94svh - 92px);}
+  .ArchiveViewer.has-sequence .ViewerMedia .IconStudy {width:min(376px,94vw,calc((94svh - 92px) * 1.46875));}
+  .ArchiveViewer.has-sequence .ViewerMedia .EyeStudy {width:min(1080px,94vw,calc(94svh - 92px));}
+}
+
 /* Keep the related-work controls anchored to the desktop viewer, not to the artwork. */
 @media (min-width: 900px) {
   .ArchiveViewer.has-sequence {width:94vw;height:94dvh;}
