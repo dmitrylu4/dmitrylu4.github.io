@@ -270,13 +270,13 @@ if (project) {
       panel.width = 1080;
       panel.height = number === 15 ? 1369 : 1350;
       if (animated) {
-        panel.poster = path + ".webp";
+        panel.poster = path + ".webp?v=lossless-1";
         panel.src = path + ".mp4";
         panel.setAttribute("aria-label", translate(label));
       } else {
         panel.loading = index ? "lazy" : "eager";
         panel.alt = translate(label);
-        panel.src = path + ".webp";
+        panel.src = path + ".webp?v=lossless-1";
       }
       gallery.append(animated ? wrapCaseVideo(panel) : panel);
     });
