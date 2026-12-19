@@ -1,0 +1,12 @@
+.PrivacyLink {display:table; color:var(--color-muted); font:400 12px/18px "IBM Plex Mono",monospace; padding:10px 0; margin-top:8px; text-decoration:none}
+.PrivacyLink:hover, .PrivacyPage a:hover {color:var(--color-accent)}
+.ArchiveEnd {flex-wrap:wrap}
+.ArchiveEnd .PrivacyLink {margin:0}
+.PrivacyPage {max-width:720px}
+.PrivacyPage h1 {font:300 clamp(23px,5vw,46px)/1.2 "IBM Plex Mono",monospace; overflow-wrap:anywhere}
+.PrivacyPage h2 {font:500 16px/24px "IBM Plex Mono",monospace; color:var(--color-accent); margin:36px 0 8px}
+.PrivacyPage p {font-size:15px; line-height:1.65; margin-top:12px}
+.PrivacyPage .BackLink {display:inline-flex; align-items:center; gap:5px}
+.PrivacyPage .PrivacyLanguage {color:var(--color-muted); padding:10px 0 10px 10px}
+@media(max-width:1099px){.Contacts .PrivacyLink{margin-left:auto}}
+@media print{.PrivacyLink{display:none}}
