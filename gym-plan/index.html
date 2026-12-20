@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Силовой комплекс · 3 дня</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --bg:#0a0a0c; --card:#131317; --card2:#1b1b21; --line:#26262e;
+    --txt:#f4f4f6; --mut:#8e8e99; --acc:#ff2d3d; --acc-dim:#3a1116; --ok:#2bd67b; --warm:#ffb020;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;padding-bottom:96px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  .hero{padding:34px 0 22px;position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--acc),transparent 70%)}
+  .kicker{font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--acc);text-transform:uppercase;margin-bottom:12px}
+  h1{font-size:36px;line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:0 0 12px}
+  .sub{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 18px;max-width:48ch}
+  .stats{display:flex;gap:8px;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:#cfcfd8}
+  .stat b{color:var(--txt);font-weight:700}
+
+  .tabs{
+    position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:12px 0;margin:0 0 18px;
+    background:rgba(10,10,12,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;font:inherit;font-size:13.5px;font-weight:650;padding:9px 15px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--mut);cursor:pointer;transition:.15s}
+  .tab:hover{color:var(--txt);border-color:#3a3a45}
+  .tab.active{background:var(--acc);border-color:var(--acc);color:#fff}
+  .tab-d{font-size:11px;font-weight:600;opacity:.62;margin-left:5px;letter-spacing:.04em}
+
+  .view{display:none;animation:fade .25s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .day-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .day-kicker{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--mut);text-transform:uppercase;margin-bottom:6px}
+  .day-head h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+  .day-sub{font-size:13.5px;color:var(--mut)}
+  .time-pill{flex:none;background:var(--acc-dim);color:#ff8b93;border:1px solid #4d1a20;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+  .hint-line{font-size:12.5px;color:var(--mut);margin:0 0 16px;padding:10px 12px;background:var(--card);border:1px dashed var(--line);border-radius:10px}
+  .hint-line b{color:#c9c9d2;font-weight:600}
+
+  .progress-wrap{margin:0 0 16px}
+  .progress{height:5px;background:var(--card2);border-radius:99px;overflow:hidden}
+  .bar{height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s ease}
+  .progress-label{font-size:12px;color:var(--mut);margin-top:7px;display:flex;justify-content:space-between}
+  .progress-label button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+  .progress-label button:hover{color:var(--txt)}
+
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+  .ex.done{border-color:#1f4d35}
+  .ex summary{list-style:none;cursor:pointer;padding:12px;display:flex;gap:12px;align-items:flex-start}
+  .ex summary::-webkit-details-marker{display:none}
+  .thumb{flex:none;width:96px;height:72px;border-radius:10px;background:var(--card2);border:1px solid var(--line);display:block;object-fit:cover}
+  .ex-main{flex:1;min-width:0}
+  .ex-name{font-size:15.5px;font-weight:650;line-height:1.25;letter-spacing:-.01em}
+  .ex-desc{font-size:12.5px;color:#b9b9c4;line-height:1.4;margin-top:4px}
+  .ex-meta{font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+  .ex-meta .m{color:#e6a0a5}
+  .ex-hint{font-size:11.5px;color:var(--mut);margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-weight:600}
+  .ex-hint svg{transition:transform .2s}
+  details[open] .ex-hint{color:var(--acc)}
+  details[open] .ex-hint svg{transform:rotate(180deg)}
+  .scheme{flex:none;font-size:14px;font-weight:750;color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:2px}
+  .ex.done .scheme{color:var(--ok)}
+
+  .ex-body{padding:0 12px 14px}
+  .big{width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:block}
+  .cap{font-size:11px;color:#6f6f7a;margin-top:7px;text-align:center}
+  .photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .photos figure{position:relative;margin:0}
+  .photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:var(--card2);cursor:zoom-in}
+  .photos figcaption{position:absolute;left:7px;bottom:7px;padding:3px 8px;border-radius:999px;background:rgba(10,10,12,.78);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.02em}
+  .photo-note{font-size:11.5px;line-height:1.45;color:var(--mut);margin-top:8px}
+  .photo-note b{color:#c9c9d2;font-weight:600}
+  .lb{position:fixed;inset:0;z-index:60;background:rgba(5,5,8,.94);display:grid;place-items:center;padding:12px;cursor:zoom-out}
+  .lb[hidden]{display:none}
+  .lb img{max-width:100%;max-height:100%;border-radius:12px;display:block}
+  .map{width:100%;max-width:420px;margin:0 auto;display:block;background:#1a1b21;border:1px solid #2c2d37;border-radius:14px}
+  .block-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:16px 0 9px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--acc-dim);color:#ff9aa2;border:1px solid #4d1a20}
+  .chip.gray{background:var(--card2);color:#b9b9c4;border-color:var(--line)}
+  .chip.amber{background:#2e2410;color:#ffc861;border-color:#5a4519}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding-left:26px;font-size:13.5px;line-height:1.5;color:#c3c3cd;margin-bottom:9px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:6px;background:var(--card2);border:1px solid var(--line);font-size:10px;font-weight:800;color:var(--mut);display:grid;place-items:center}
+  .err{margin-top:12px;padding:10px 12px;border-radius:10px;background:#1d1012;border:1px solid #4d1a20;font-size:12.5px;line-height:1.5;color:#e3b4b8}
+  .err b{color:#ff8b93}
+  .alt{margin-top:9px;font-size:12.5px;line-height:1.5;color:var(--mut)}
+  .alt b{color:#c9c9d2;font-weight:600}
+  .tip{margin-top:12px;padding:10px 12px;border-radius:10px;background:#231b0d;border:1px solid #4a3a17;font-size:12.5px;line-height:1.5;color:#e3c98f}
+  .tip b{color:#ffc861}
+  .ex.warm{border-color:#3d3218}
+  .duo{display:flex;gap:8px}
+  .duo .big{flex:1;min-width:0}
+
+  .sets{display:flex;gap:8px;margin:0 12px 12px;flex-wrap:wrap}
+  .sets-lbl{font-size:11px;color:var(--mut);align-self:center;margin-right:2px}
+  .set{width:38px;height:34px;border-radius:10px;font:inherit;background:transparent;border:1px solid var(--line);color:var(--mut);font-size:12px;font-weight:700;cursor:pointer;transition:.12s;display:grid;place-items:center}
+  .set:hover{border-color:#3d3d49;color:var(--txt)}
+  .set.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:10px;display:flex;gap:13px}
+  .rule-num{flex:none;width:24px;height:24px;border-radius:8px;background:var(--acc-dim);color:#ff8b93;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+  .rule h3{margin:0 0 5px;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .rule p{margin:0;font-size:13px;line-height:1.5;color:var(--mut)}
+  .rule p b{color:#c9c9d2;font-weight:600}
+  .h3-block{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:26px 0 12px}
+
+  .timer{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 14px calc(11px + env(safe-area-inset-bottom));
+    background:rgba(19,19,23,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+  }
+  .tbtn{font:inherit;font-size:13px;font-weight:700;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;transition:.12s}
+  .tbtn:hover{border-color:#3d3d49}
+  .tbtn.stop{color:var(--mut)}
+  #tdisp{min-width:78px;text-align:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--mut)}
+  #tdisp.run{color:var(--acc)}
+  #tdisp.fin{color:var(--ok)}
+
+  @media (max-width:420px){
+    h1{font-size:31px}
+    .day-head h2{font-size:22px}
+    .thumb{width:84px;height:64px}
+    .ex-name{font-size:14.5px}
+    .set{width:35px;height:32px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">План тренировок</div>
+    <h1>Силовой комплекс<br>на 3 дня</h1>
+    <p class="sub">Разминка 25 минут, потом силовая часть. У каждого упражнения есть фото, схема движения, карта мышц и короткая техника. Нажми на упражнение, чтобы раскрыть.</p>
+    <div class="stats">
+      <div class="stat"><b>3</b> тренировки</div>
+      <div class="stat"><b>~70</b> минут всего</div>
+      <div class="stat"><b>25</b> мин разминка</div>
+      <div class="stat"><b>6</b> упражнений</div>
+      <div class="stat">Пресс <b>каждый день</b></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="d1">День 1<span class="tab-d">вт</span></button>
+    <button class="tab" data-view="d2">День 2<span class="tab-d">чт</span></button>
+    <button class="tab" data-view="d3">День 3<span class="tab-d">вс</span></button>
+    <button class="tab" data-view="rules">Правила</button>
+  </nav>
+
+  <main id="main"></main>
+</div>
+
+<div class="timer">
+  <button class="tbtn" data-t="60">60 сек</button>
+  <button class="tbtn" data-t="90">90 сек</button>
+  <button class="tbtn" data-t="120">120 сек</button>
+  <span id="tdisp">Отдых</span>
+  <button class="tbtn stop" id="tstop">Стоп</button>
+</div>
+
+<div class="lb" id="lb" hidden><img id="lb-img" alt=""></div>
+
+<script src="scenes.js"></script>
+<script>
+const DAYS = {
+  d1: {
+    n: 1, day: "Вторник", title: "Жим лёжа + ноги", sub: "Грудь · квадрицепс · трицепс · пресс", time: "≈ 70 мин",
+    ex: [
+      { img:"bp", name:"Жим лёжа со штангой", desc:"Лёг на скамью и выжимаешь штангу от груди вверх.",
+        muscle:"Грудь, трицепс, передняя дельта", eq:"Скамья + штанга", rest:"90–120 сек", scheme:"3 × 8–10", sets:3,
+        map:["chest","triceps","shoulders"],
+        steps:[
+          "Стопы на полу, лопатки сведены, хват чуть шире плеч.",
+          "Опускаешь штангу к низу груди, локти под 45–60°, и сразу жмёшь вверх.",
+          "Таз не отрываешь, вверху руки почти прямые."
+        ],
+        err:"Локти в стороны под 90° и штанга к шее — травма плеч.",
+        alt:"<b>Скамья занята:</b> жим от груди на тренажёре, 3 × 8–12." },
+      { img:"01", name:"Приседания в Смите", desc:"Штанга закреплена в раме, приседаешь с ней на плечах.",
+        muscle:"Квадрицепс, ягодицы", eq:"Смит", rest:"90–120 сек", scheme:"3 × 8–10", sets:3,
+        map:["quads","glutes"],
+        steps:[
+          "Гриф на верх трапеций, стопы на ширине плеч.",
+          "Приседаешь: таз назад и вниз, колени по носкам, до параллели бедра с полом.",
+          "Встаёшь, толкаясь всей стопой."
+        ],
+        err:"Пятки отрываются, колени внутрь — поставь стопы шире, вес меньше." },
+      { img:"02", name:"Разгибание ног сидя", desc:"Сидишь, валик на голенях, выпрямляешь ноги перед собой. Это ноги, не пресс.",
+        muscle:"Квадрицепс", eq:"Тренажёр", rest:"60–90 сек", scheme:"3 × 10–12", sets:3,
+        map:["quads"],
+        steps:[
+          "Сел, спина прижата, валик на голенях.",
+          "Выпрямил ноги до прямой, пауза 1 секунда.",
+          "Опустил медленно за 2–3 секунды."
+        ],
+        err:"Рывок вверх и свободное падение вниз." },
+      { img:"04", name:"Сведения (pec deck)", desc:"Сидишь и сводишь локти перед грудью.",
+        muscle:"Грудь", eq:"Тренажёр", rest:"60 сек", scheme:"2 × 12–15", sets:2,
+        map:["chest"],
+        steps:[
+          "Сел, спина прижата, локти на подушках.",
+          "Сводишь локти перед грудью, пауза 2 секунды.",
+          "Разводишь медленно до растяжения груди."
+        ],
+        err:"Помогаешь корпусом и сводишь рывком." },
+      { img:"05", name:"Трицепс на верхнем блоке", desc:"Стоишь у блочной рамы, канат в руках — разгибаешь руки вниз.",
+        muscle:"Трицепс", eq:"Верхний блок + канат", rest:"60 сек", scheme:"3 × 12–15", sets:3,
+        map:["triceps"],
+        steps:[
+          "Локти прижаты к бокам.",
+          "Разгибаешь руки вниз, в конце разводишь канат.",
+          "Возвращаешь медленно до 90° в локте."
+        ],
+        err:"Локти гуляют — работает корпус, а не трицепс." },
+      { img:"06", name:"Пресс: скручивания на верхнем блоке", desc:"На коленях перед блочной рамой, канат (верёвочная рукоятка) у головы — скручиваешь корпус вниз к полу.",
+        muscle:"Пресс", eq:"Верхний блок + канат", rest:"30 сек", scheme:"3 × 15", sets:3,
+        map:["abs"],
+        steps:[
+          "Встал на колени перед блочной рамой — там же, где делаешь трицепс. Канат прижат к голове.",
+          "Скручиваешь корпус вниз: локти тянутся к бёдрам, таз неподвижен.",
+          "Возвращаешься медленно. Потом планка 40 секунд."
+        ],
+        err:"Тянешь руками и гнёшься в тазу вместо скручивания." }
+    ]
+  },
+  d2: {
+    n: 2, day: "Четверг", title: "Тяга + задняя цепь", sub: "Бицепс бедра · спина · бицепс · пресс", time: "≈ 70 мин",
+    ex: [
+      { img:"07", name:"Румынская тяга с гантелями", desc:"Наклоняешься вперёд с прямой спиной, отводя таз назад.",
+        muscle:"Бицепс бедра, ягодицы", eq:"Гантели", rest:"90 сек", scheme:"3 × 8–10", sets:3,
+        map:["hamstrings","glutes"],
+        photoNote:"На фото — вариант с почти прямыми ногами. В плане — румынская тяга: колени чуть согнуты, таз уходит назад, гантели скользят по ногам.",
+        steps:[
+          "Гантели у бёдер, колени чуть согнуты.",
+          "Таз назад, наклон с прямой спиной, гантели скользят по ногам.",
+          "Натяжение под коленом — возвращаешься, сжимая ягодицы."
+        ],
+        err:"Круглая спина. Наклоняйся только пока спина прямая." },
+      { img:"08", name:"Сгибание ног лёжа", desc:"Лёг на живот, валик на ахилле, подтягиваешь пятки к ягодицам.",
+        muscle:"Бицепс бедра", eq:"Тренажёр", rest:"60–90 сек", scheme:"3 × 10–12", sets:3,
+        map:["hamstrings"],
+        steps:[
+          "Лёг лицом вниз, таз прижат, валик на ахилле.",
+          "Сгибаешь ноги, подтягивая пятки к ягодицам.",
+          "Опускаешь медленно, без рывка."
+        ],
+        err:"Отрываешь таз, чтобы дотянуть вес." },
+      { img:"09", name:"Low row (горизонтальная тяга)", desc:"Сидишь, грудь на подушке, тянешь рукоятку к поясу.",
+        muscle:"Спина, бицепс", eq:"Тренажёр", rest:"60–90 сек", scheme:"3 × 10–12", sets:3,
+        map:["back","biceps"],
+        steps:[
+          "Сел, грудь на подушке, руки вытянуты вперёд.",
+          "Тянешь к низу живота, локти назад, лопатки сводишь.",
+          "Возвращаешь медленно."
+        ],
+        err:"Раскачиваешь корпус и тянешь руками вместо спины." },
+      { img:"10", name:"Тяга верхнего блока", desc:"Сидишь под верхним блоком и тянешь перекладину к груди.",
+        muscle:"Широчайшие, бицепс", eq:"Верхний блок", rest:"60–90 сек", scheme:"3 × 10–12", sets:3,
+        map:["back","biceps"],
+        steps:[
+          "Сел, бёдра под валиками, хват чуть шире плеч.",
+          "Тянешь к верху груди, локти вниз и назад.",
+          "Возвращаешь медленно, руки до конца вверх."
+        ],
+        err:"Тянешь за голову и раскачиваешься." },
+      { img:"11", name:"Сгибание рук с гантелями", desc:"Стоишь и сгибаешь руки с гантелями к плечам.",
+        muscle:"Бицепс", eq:"Гантели", rest:"60 сек", scheme:"3 × 10–12", sets:3,
+        map:["biceps"],
+        steps:[
+          "Стоишь прямо, локти прижаты к бокам.",
+          "Сгибаешь руки, вверху сжимаешь бицепс на 1 секунду.",
+          "Опускаешь медленно 2–3 секунды."
+        ],
+        err:"Раскачиваешь корпус и гантели." },
+      { img:"12", name:"Пресс: подъём ног", desc:"Лёжа на спине поднимаешь прямые ноги вверх.",
+        muscle:"Пресс", eq:"Пол / мат", rest:"30 сек", scheme:"3 × 12", sets:3,
+        map:["abs"],
+        photoNote:"На фото — вариант на скамье. В плане — то же самое лёжа на полу, поясница прижата.",
+        steps:[
+          "Лёг, поясница прижата, руки вдоль тела.",
+          "Поднимаешь прямые ноги до 90°, таз не отрывается.",
+          "Опускаешь медленно. Потом боковая планка 30 секунд."
+        ],
+        err:"Прогибаешь поясницу — поднимай ноги ниже." }
+    ]
+  },
+  d3: {
+    n: 3, day: "Воскресенье", title: "Ноги + руки", sub: "Ноги · приводящие · руки · пресс", time: "≈ 65 мин",
+    ex: [
+      { img:"13", name:"Жим ногами", desc:"Сидишь в тренажёре и толкаешь платформу ногами.",
+        muscle:"Квадрицепс, ягодицы", eq:"Тренажёр", rest:"90–120 сек", scheme:"3 × 10–12", sets:3,
+        map:["quads","glutes"],
+        steps:[
+          "Сел, спина и таз прижаты, стопы на платформе на ширине плеч.",
+          "Выжимаешь платформу, колени не выпрямляешь в замок.",
+          "Опускаешь медленно до ~90° в колене."
+        ],
+        err:"Отрываешь таз и сводишь колени внутрь — уменьши вес." },
+      { img:"14", name:"Отведение бёдер", desc:"Сидишь и разводишь колени в стороны.",
+        muscle:"Средняя ягодичная", eq:"Тренажёр", rest:"60 сек", scheme:"3 × 12–15", sets:3,
+        map:["glutes"],
+        steps:[
+          "Сел, спина прижата, валики снаружи коленей.",
+          "Разводишь колени, пауза в крайней точке.",
+          "Сводишь медленно."
+        ],
+        err:"Пружинишь и помогаешь руками." },
+      { img:"15", name:"Приведение бёдер", desc:"Сидишь и сводишь колени внутрь.",
+        muscle:"Приводящие мышцы", eq:"Тренажёр", rest:"60 сек", scheme:"3 × 12–15", sets:3,
+        map:["adductors"],
+        steps:[
+          "Сел, валики с внутренней стороны коленей.",
+          "Сводишь колени, пауза 1 секунда.",
+          "Разводишь медленно 3 секунды."
+        ],
+        err:"Хлопаешь пластинами — теряется вся работа." },
+      { img:"16", name:"Сгибание ног сидя", desc:"Сидишь и подтягиваешь пятки под сиденье.",
+        muscle:"Бицепс бедра", eq:"Тренажёр", rest:"60 сек", scheme:"3 × 12", sets:3,
+        map:["hamstrings"],
+        steps:[
+          "Сел, спина прижата, валик на голенях.",
+          "Сгибаешь ноги, подтягивая пятки под сиденье.",
+          "Возвращаешь медленно."
+        ],
+        err:"Отрываешь спину от спинки." },
+      { img:"17", name:"Суперсет: трицепс + бицепс", desc:"Два движения подряд на блоке: разгибание рук, потом сгибание.",
+        muscle:"Трицепс, бицепс", eq:"Верхний + нижний блок", rest:"60 сек после пары", scheme:"3 × 12–15", sets:3,
+        map:["triceps","biceps"],
+        photos:[
+          { src:"img/17_0.jpg", cap:"Трицепс · старт" },
+          { src:"img/17_1.jpg", cap:"Трицепс · финиш" },
+          { src:"img/17b_0.jpg", cap:"Бицепс · старт" },
+          { src:"img/17b_1.jpg", cap:"Бицепс · финиш" }
+        ],
+        photoNote:"Два движения подряд на блочной раме: разгибание рук с канатом на верхнем блоке, затем сгибание на нижнем.",
+        steps:[
+          "Разгибание рук на верхнем блоке 12–15 раз.",
+          "Сразу сгибание рук на нижнем блоке 12–15 раз.",
+          "Отдых 60 секунд после пары."
+        ],
+        err:"Слишком большой вес — делай чисто, добивая мышцу." },
+      { img:"18", name:"Пресс: велосипед", desc:"Лёжа на спине тянешься локтем к противоположному колену.",
+        muscle:"Пресс, косые", eq:"Пол / мат", rest:"30 сек", scheme:"3 × 20", sets:3,
+        map:["abs"],
+        steps:[
+          "Лёг, руки за головой, ноги подняты.",
+          "Тянешься локтем к противоположному колену — 20 раз (по 10 на сторону).",
+          "Потом удержание ног 30 секунд."
+        ],
+        err:"Тянешь голову руками и дёргаешься." }
+    ]
+  }
+};
+
+const WARM = {
+  steps: [
+    "Эллипс, 15 минут: ровный темп, дышишь глубоко. Цель — разогреться, а не выложиться.",
+    "Суставная гимнастика, 10 минут: шея → плечи → локти → кисти → таз → колени → голеностопы, по 8–10 вращений.",
+    "Махи руками и ногами по 10 раз, наклоны корпуса в стороны.",
+    "После разминки сразу к первому упражнению: первый подход — с лёгким весом на 8 повторов."
+  ],
+  tip: "Разминка не должна утомлять. Если после эллипса тяжело дышать — снизь темп."
+};
+
+const RULES = [
+  ["Разминка 25 минут", "Эллипс 15 минут в ровном темпе + суставная гимнастика 10 минут. После неё сразу к силовой части."],
+  ["Повторы 8–12", "Последние 2 повтора тяжёлые, но техника чистая. Легко — добавь вес."],
+  ["Отдых", "60–90 сек на тренажёрах, 90–120 сек в базовых движениях. Таймер внизу экрана."],
+  ["Темп", "Опускание 2–3 сек, подъём 1 сек. Контроль важнее скорости."],
+  ["Прогрессия", "Сделал все подходы по верхней границе повторов — на следующей тренировке +2,5–5 кг."],
+  ["Пресс в конце", "2 упражнения в конце каждой тренировки. Живот уходит от дефицита калорий, а не от скручиваний."],
+  ["Неделя", "Вт — День 1, Чт — День 2, Вс — День 3. Между тренировками минимум один день отдыха."],
+  ["Восстановление", "Сон 7–8 часов и белок 1,6–2 г на кг веса."]
+];
+
+/* ---------- STATE ---------- */
+const KEY = "gymplan_v2";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
+const exId = (d,i) => d + "-e" + i;
+
+/* ---------- WARM-UP ---------- */
+function warmCard(){
+  return `
+    <article class="ex warm">
+      <details>
+        <summary>
+          <img class="thumb" src="img/w1_0.jpg" alt="" loading="lazy">
+          <div class="ex-main">
+            <div class="ex-name">Разминка</div>
+            <div class="ex-desc">Эллипс 15 минут, потом суставная гимнастика 10 минут.</div>
+            <div class="ex-hint">Как делать
+              <svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="scheme" style="color:#ffb020">25 мин</div>
+        </summary>
+        <div class="ex-body">
+          <div class="block-title">Фото</div>
+          <div class="photos">
+            <figure><img src="img/w1_0.jpg" alt="Эллипс" loading="lazy"><figcaption>Эллипс</figcaption></figure>
+            <figure><img src="img/w1_1.jpg" alt="Эллипс" loading="lazy"><figcaption>Эллипс</figcaption></figure>
+          </div>
+          <div class="block-title">Схема</div>
+          <div class="duo">
+            <svg class="big" viewBox="0 0 240 180" role="img" aria-label="Эллипс">${SCENES.w1}</svg>
+            <svg class="big" viewBox="0 0 240 180" role="img" aria-label="Суставная гимнастика">${SCENES.w2}</svg>
+          </div>
+          <div class="cap">Слева эллипс, справа суставная гимнастика</div>
+          <div class="block-title">Порядок разминки</div>
+          <ol class="steps">${WARM.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+          <div class="tip"><b>Важно:</b> ${WARM.tip}</div>
+        </div>
+      </details>
+    </article>`;
+}
+
+/* ---------- RENDER ---------- */
+function card(d, i, e){
+  const id = exId(d, i);
+  const done = state[id] || [];
+  const allDone = done.filter(Boolean).length === e.sets;
+  const photos = e.photos || [
+    { src: `img/${e.img}_0.jpg`, cap: "Старт" },
+    { src: `img/${e.img}_1.jpg`, cap: "Финиш" }
+  ];
+  return `
+    <article class="ex ${allDone ? "done" : ""}" id="card-${id}">
+      <details>
+        <summary>
+          <img class="thumb" src="${photos[0].src}" alt="" loading="lazy">
+          <div class="ex-main">
+            <div class="ex-name">${e.name}</div>
+            <div class="ex-desc">${e.desc}</div>
+            <div class="ex-meta"><span class="m">${e.muscle}</span> · ${e.eq} · отдых ${e.rest}</div>
+            <div class="ex-hint">Как делать
+              <svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M1 1.5L5 5.5L9 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="scheme">${e.scheme}</div>
+        </summary>
+        <div class="ex-body">
+          <div class="block-title">Фото</div>
+          <div class="photos">
+            ${photos.map(p=>`<figure><img src="${p.src}" alt="${e.name} — ${p.cap}" loading="lazy"><figcaption>${p.cap}</figcaption></figure>`).join("")}
+          </div>
+          ${e.photoNote ? `<div class="photo-note">${e.photoNote}</div>` : ""}
+          <div class="block-title">Схема движения</div>
+          <svg class="big" viewBox="0 0 240 180" role="img" aria-label="${e.name}">${SCENES[e.img]}</svg>
+          <div class="cap">Пунктир — старт, сплошная фигура — финиш, стрелка — путь движения, красным — рабочая мышца</div>
+          <div class="block-title">Какая мышца работает</div>
+          <svg class="map" viewBox="0 0 300 268" role="img" aria-label="Мышцы">${bodyMap(e.map)}</svg>
+          <div class="cap">Цветом — мышцы, которые работают</div>
+          <div class="chips" style="margin-top:8px">
+            ${e.muscle.split(",").map(m=>`<span class="chip">${m.trim()}</span>`).join("")}
+            <span class="chip gray">${e.eq}</span>
+          </div>
+          <div class="block-title">Как делать</div>
+          <ol class="steps">${e.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+          <div class="err"><b>Ошибка:</b> ${e.err}</div>
+          ${e.alt ? `<div class="alt">${e.alt}</div>` : ""}
+        </div>
+      </details>
+      <div class="sets">
+        <span class="sets-lbl">Подходы</span>
+        ${Array.from({length:e.sets},(_,s)=>`<button class="set ${done[s]?"on":""}" data-ex="${id}" data-set="${s}">${s+1}</button>`).join("")}
+      </div>
+    </article>`;
+}
+
+function renderDay(key){
+  const d = DAYS[key];
+  let total = 0;
+  d.ex.forEach(e=> total += e.sets);
+
+  let html = `
+    <div class="day-head">
+      <div>
+        <div class="day-kicker">Тренировка ${d.n} · ${d.day}</div>
+        <h2>${d.title}</h2>
+        <div class="day-sub">${d.sub}</div>
+      </div>
+      <div class="time-pill">${d.time}</div>
+    </div>
+    <div class="hint-line"><b>Как пользоваться:</b> нажми на упражнение — откроются фото, схема, мышца и короткая техника. На фото можно нажать, чтобы увеличить. Галочки отмечают сделанные подходы.</div>
+    ${warmCard()}
+    <div class="progress-wrap">
+      <div class="progress"><div class="bar" id="bar-${key}"></div></div>
+      <div class="progress-label">
+        <span id="lbl-${key}">0 из ${total} подходов</span>
+        <button data-reset="${key}">сбросить день</button>
+      </div>
+    </div>`;
+
+  d.ex.forEach((e,i)=> html += card(key, i, e));
+  return html;
+}
+
+function renderRules(){
+  let html = `<div class="day-head">
+      <div>
+        <div class="day-kicker">Как заниматься</div>
+        <h2>Правила</h2>
+        <div class="day-sub">Коротко о главном</div>
+      </div>
+      <div class="time-pill">1 мин</div>
+    </div>`;
+
+  RULES.forEach((r,i)=>{
+    html += `<div class="rule"><div class="rule-num">${i+1}</div><div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`;
+  });
+
+  html += `<div class="h3-block">Оборудование</div>
+    <div class="rule">
+      <div class="rule-num">✓</div>
+      <div><h3>Что есть в зале</h3>
+      <p>Смит, скамья для жима со штангой, жим ногами, разгибание и сгибание ног, приводящие и отводящие, сведения на грудь, Low row, верхний блок (блочная рама с тросом и стопкой весов), гантели, гири, эллипсы.</p></div>
+    </div>
+    <div class="photo-note" style="margin:2px 4px 0">Фото — из открытой базы free-exercise-db, схемы и карта мышц нарисованы вручную.</div>`;
+
+  return html;
+}
+
+function render(){
+  const main = document.getElementById("main");
+  main.innerHTML = Object.keys(DAYS).map(k=>`<section class="view ${k==="d1"?"active":""}" id="view-${k}">${renderDay(k)}</section>`).join("")
+    + `<section class="view" id="view-rules">${renderRules()}</section>`;
+  Object.keys(DAYS).forEach(updateProgress);
+}
+
+function updateProgress(key){
+  const d = DAYS[key];
+  let total = 0, done = 0;
+  d.ex.forEach((e,i)=>{
+    total += e.sets;
+    done += (state[exId(key,i)] || []).filter(Boolean).length;
+  });
+  const bar = document.getElementById("bar-"+key);
+  const lbl = document.getElementById("lbl-"+key);
+  if(bar) bar.style.width = total ? (done/total*100)+"%" : "0%";
+  if(lbl) lbl.textContent = done + " из " + total + " подходов";
+}
+
+/* ---------- EVENTS ---------- */
+document.getElementById("main").addEventListener("click", (ev)=>{
+  const set = ev.target.closest(".set");
+  if(set){
+    ev.preventDefault();
+    const id = set.dataset.ex, idx = +set.dataset.set;
+    if(!state[id]) state[id] = [];
+    state[id][idx] = !state[id][idx];
+    set.classList.toggle("on", !!state[id][idx]);
+    save();
+    const dayKey = id.split("-")[0];
+    const e = DAYS[dayKey].ex[+id.split("-e")[1]];
+    document.getElementById("card-"+id).classList.toggle("done", (state[id]||[]).filter(Boolean).length === e.sets);
+    updateProgress(dayKey);
+    return;
+  }
+  const reset = ev.target.closest("[data-reset]");
+  if(reset){
+    const k = reset.dataset.reset;
+    Object.keys(state).forEach(id=>{ if(id.startsWith(k+"-")) delete state[id]; });
+    save();
+    document.getElementById("view-"+k).outerHTML = `<section class="view active" id="view-${k}">${renderDay(k)}</section>`;
+    updateProgress(k);
+  }
+});
+
+document.getElementById("tabs").addEventListener("click", (ev)=>{
+  const tab = ev.target.closest(".tab");
+  if(!tab) return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  tab.classList.add("active");
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+tab.dataset.view).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+
+/* ---------- TIMER ---------- */
+let tick = null, remain = 0;
+const disp = document.getElementById("tdisp");
+function paint(){
+  if(!tick && remain <= 0){ disp.textContent = "Отдых"; disp.className = ""; return; }
+  const m = Math.floor(remain/60), s = remain%60;
+  disp.textContent = m + ":" + String(s).padStart(2,"0");
+  disp.className = "run";
+}
+function finish(){
+  disp.textContent = "Готово"; disp.className = "fin";
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(C){
+      const ctx = new C(), o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value = 880;
+      g.gain.setValueAtTime(.12, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .6);
+      o.start(); o.stop(ctx.currentTime + .6);
+    }
+  }catch(e){}
+  if(navigator.vibrate) navigator.vibrate([180,90,180]);
+  remain = 0; tick = null;
+}
+function startTimer(sec){
+  clearInterval(tick); remain = sec; paint();
+  tick = setInterval(()=>{
+    remain--;
+    if(remain <= 0){ clearInterval(tick); finish(); } else paint();
+  }, 1000);
+}
+document.querySelectorAll("[data-t]").forEach(b=> b.addEventListener("click", ()=> startTimer(+b.dataset.t)));
+document.getElementById("tstop").addEventListener("click", ()=>{
+  clearInterval(tick); tick = null; remain = 0; paint();
+});
+
+/* ---------- LIGHTBOX ---------- */
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img");
+document.addEventListener("click", (ev)=>{
+  const p = ev.target.closest(".photos img");
+  if(p){
+    lbImg.src = p.src; lbImg.alt = p.alt; lb.hidden = false;
+    return;
+  }
+  if(ev.target.closest("#lb")){
+    lb.hidden = true; lbImg.removeAttribute("src");
+  }
+});
+document.addEventListener("keydown", (ev)=>{
+  if(ev.key === "Escape" && !lb.hidden){ lb.hidden = true; lbImg.removeAttribute("src"); }
+});
+
+render();
+</script>
+</body>
+</html>
