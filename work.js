@@ -102,25 +102,25 @@ const projects = {
     panels: [
       ["The Mission", "The Mission"],
       ["От знакомства к результату", "From introductions to outcomes"],
+      ["Демо: от задачи до знакомства", "Demo: from task to introduction"],
+      ["Анимация логотипа THE MISSION", "THE MISSION logo animation"],
+      ["Каталог участников", "Member directory"],
+      ["ИИ-подбор", "AI matching"],
+      ["Профиль: контакт по согласию", "Profile: contact details by consent"],
+      ["Заявка на вступление", "Membership application"],
       ["Что даёт сообщество", "Membership benefits"],
       ["Этапы сотрудничества", "Collaboration steps"],
+      ["Состояния кнопок", "Button states"],
+      ["139 экранов и состояний", "139 screens and states"],
+      ["Архитектура приложения", "App architecture"],
       ["Эскизы знака", "Logo sketches"],
       ["Метафора стыковки", "Connecting shapes"],
       ["Знак и логотип", "Symbol and wordmark"],
       ["Графический язык", "Visual language"],
       ["Цвет и типографика", "Colour and typography"],
-      ["Архитектура приложения", "App architecture"],
       ["Вход по приглашению", "Invitation screen"],
       ["Карточки участников", "Member stories"],
       ["Фирменный плакат", "Brand poster"],
-      ["Каталог участников", "Member directory"],
-      ["Логотип The Mission", "The Mission logo"],
-      ["ИИ-подбор", "AI matching"],
-      ["Состояния кнопок", "Button states"],
-      ["Профиль участника", "Member profile"],
-      ["Заявка на вступление", "Membership application"],
-      ["139 экранов и состояний", "139 screens and states"],
-      ["От поиска эксперта до обмена контактами", "Finding an expert and exchanging contact details"],
       ["Люди способны на большее, когда находят друг друга", "People can achieve more when they find each other"]
     ]
   },
@@ -264,21 +264,23 @@ if (project) {
     gallery.classList.add("MissionMedia");
     project.panels.forEach((label, index) => {
       const number = index + 1;
-      const path = `assets/the-missions/${number}`;
-      const animated = number === 10 || number === 21;
-      const panel = document.createElement(animated ? "video" : "img");
+      const path = `assets/the-missions/v2/${String(number).padStart(2, "0")}`;
+      const clips = { 3: "assets/the-missions/v2/demo.mp4", 4: "assets/the-missions/v2/logo.mp4", 13: "assets/the-missions/v2/architecture.mp4" };
+      const clip = clips[number];
+      const panel = document.createElement(clip ? "video" : "img");
       panel.width = 1080;
-      panel.height = number === 15 ? 1369 : 1350;
-      if (animated) {
-        panel.poster = path + ".webp?v=lossless-1";
-        panel.src = path + ".mp4";
+      panel.height = number === 4 ? 1370 : 1350;
+      if (number === 4) panel.style.aspectRatio = "1080 / 1370";
+      if (clip) {
+        panel.poster = path + ".webp";
+        panel.src = clip;
         panel.setAttribute("aria-label", translate(label));
       } else {
         panel.loading = index ? "lazy" : "eager";
         panel.alt = translate(label);
-        panel.src = path + ".webp?v=lossless-1";
+        panel.src = path + ".webp";
       }
-      gallery.append(animated ? wrapCaseVideo(panel) : panel);
+      gallery.append(clip ? wrapCaseVideo(panel) : panel);
     });
   }
 
